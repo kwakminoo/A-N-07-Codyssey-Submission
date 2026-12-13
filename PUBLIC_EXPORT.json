@@ -139,6 +139,18 @@
       "original_sha256": "f9de2ddb45b0009c77ac6c56dfa38041ef13bcb06daa81841bcd218209a86cc0",
       "public_sha256": "2eb598b94975d70df9471cf3e7191206259e4f3f49bcd1525d2373da1009b9a2",
       "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/public_submission/pytest_human_final.xml",
+      "original_sha256": "22caebf6726dd34d209b6d8767cfaeb35d43a98e5473a8054994ec49a7b2e83b",
+      "public_sha256": "1fc0e8b3becef7c1093c7cfd99578f5f759315737fbf80c1a6a5bb2071524b64",
+      "reason": "Public rerun personal metadata redacted; actual results unchanged"
+    },
+    {
+      "path": "outputs/dev/eval_metrics.json",
+      "original_sha256": "2da49dfa66877983d76723365a988b27e81462db8b17b8062c6568ef289c97dc",
+      "public_sha256": "677675febcfd312a5102033b26b07d4740c3675f6ea1cea910b251af0ed52b6f",
+      "reason": "Public rerun personal metadata redacted; actual results unchanged"
     }
   ],
   "actual_cache_files": 12,

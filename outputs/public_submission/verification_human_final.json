@@ -1,0 +1,31 @@
+{
+  "source_public_code_commit": "d04685bd880b2f89fc32f4f785dbc05f4c79bcbf",
+  "pytest": {
+    "command": "python -m pytest -q --junitxml=outputs/public_submission/pytest_human_final.xml",
+    "exit_code": 0,
+    "stdout_excerpt": "350 passed in 20.91s",
+    "counts": {
+      "tests": 350,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "development_evaluation": {
+    "command": "python -m aveval.evaluate --config configs/dev.yaml --output outputs/dev",
+    "exit_code": 1,
+    "stdout": "[Fail] gates=2/5 kind=development\n",
+    "code_commit_recorded_before_input": "d04685bd880b2f89fc32f4f785dbc05f4c79bcbf"
+  },
+  "compliance": {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 1,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Fail] Phase3-A offline boundary and Phase2 preservation: Phase2 preserved artifact changed: outputs/phase2_final/pytest.xml\n[Deferred] Human safety/invariant/direct-test/review-policy decisions, new artifact reviews and dependent code/scenario/evaluation runs\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": "",
+    "reason_for_one_failure": "Personal machine identifier redacted from historical Phase2 pytest.xml; unchanged strict original hash check reports the difference."
+  },
+  "replay_evidence": "outputs/public_submission/replay_human_final.json",
+  "actual_cache_files": 12,
+  "model_full_validation": "FAILED",
+  "no_new_api_calls_during_public_verification": true
+}

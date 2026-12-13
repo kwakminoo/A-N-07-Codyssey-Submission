@@ -18,6 +18,10 @@ C1 SRS005=3/C2 SRS008=30/C3 SRS030=6.8 및 PR, SYS013 저장 후 재시작 비�
 
 개발 평가는 retrieval/coverage만 Pass, model/scenarios/traceability Fail이다. 실제 평가자료가 없어 공식 eval은 미실행, 모의 인터페이스3/6은 별도다. 개발 변형1건은 code_changed=false/충돌delta=-1이다. 새 보너스나 모델학습은 하지 않았다.
 
+## 공개본 실제 재검증
+
+공개 코드 commit `d04685bd880b2f89fc32f4f785dbc05f4c79bcbf`를 먼저 기록한 뒤 실제로 재실행했다. 공개본 pytest도 **350 passed in 20.91s**, 개발 평가는 **2/5·종료1**이다. 따라서 outputs/dev/eval_run.json의 source commit은 이 공개 저장소 안에서 조회할 수 있다. arch/물리 Replay 각2회는 성공·원래SHA동일·SDK/키/net0, 상태 실패진단Replay2회는종료1·같은SHA·0호출이다. [공개본 실제 검증](outputs/public_submission/verification_human_final.json)과 [Replay](outputs/public_submission/replay_human_final.json)를 확인한다. 공개규정검사는6그룹Pass/1Fail이며원인은아래의과거시험XML개인정보가림해시차이다. 기준을낮추지않았다.
+
 ## 환경과 재현
 
 Python3.11.9, uv0.13.15, OpenAI3.68.0, Pydantic2.14.4, scikit-learn1.9.1, PyYAML6.0.4, NumPy2.4.6, Pandas3.1.2, pytest9.2.0, Notebook7.6.6의 실제 pin을 pyproject/requirements/uv.lock에 유지했다.

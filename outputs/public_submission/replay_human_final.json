@@ -1,0 +1,134 @@
+{
+  "source_public_code_commit": "d04685bd880b2f89fc32f4f785dbc05f4c79bcbf",
+  "separate_python_environment": "Python3.11.9 installed from unchanged uv.lock",
+  "records": [
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] functions=19 components=9 links=31 rejected=0\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "architecture_sha256": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7",
+      "python": "3.11.9",
+      "versions": {
+        "openai": "3.68.0",
+        "pydantic": "2.14.4",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.4",
+        "numpy": "2.4.6",
+        "pandas": "3.1.2",
+        "pytest": "9.2.0",
+        "notebook": "7.6.6",
+        "uv": "0.13.15"
+      },
+      "stage": "arch",
+      "expected_exit_code": 0,
+      "output": "../human_arch_replay_1",
+      "cli_validation_passed": true
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] functions=19 components=9 links=31 rejected=0\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "architecture_sha256": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7",
+      "python": "3.11.9",
+      "versions": {
+        "openai": "3.68.0",
+        "pydantic": "2.14.4",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.4",
+        "numpy": "2.4.6",
+        "pandas": "3.1.2",
+        "pytest": "9.2.0",
+        "notebook": "7.6.6",
+        "uv": "0.13.15"
+      },
+      "stage": "arch",
+      "expected_exit_code": 0,
+      "output": "../human_arch_replay_2",
+      "cli_validation_passed": true
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] nodes=7 modules=7 messages=10\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "physical_arch.json": "7bead25adb662c5783fdda1d357121300881df3147ffa83ac7f4a9e35a9beb6c",
+        "message_flow.json": "6b1d4f72a269d6f9fec250c3e8dcf32159bb4fe052b6850496e8adb720030ee7"
+      },
+      "stage": "design",
+      "expected_exit_code": 0,
+      "output": "../human_design_replay_1",
+      "cli_validation_passed": true
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] nodes=7 modules=7 messages=10\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "physical_arch.json": "7bead25adb662c5783fdda1d357121300881df3147ffa83ac7f4a9e35a9beb6c",
+        "message_flow.json": "6b1d4f72a269d6f9fec250c3e8dcf32159bb4fe052b6850496e8adb720030ee7"
+      },
+      "stage": "design",
+      "expected_exit_code": 0,
+      "output": "../human_design_replay_2",
+      "cli_validation_passed": true
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] statemodel: state model checks failed; diagnostic outputs preserved\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "state_model.json": "cf3dd1148442bc618b1add851279e9aa60b8e20642c31bd75c2816bcfa0cb40f",
+        "model_check.json": "f0109b8eb4dc70b9eaa7b313956aefd14ca042052adc62b28724d17a5405811d"
+      },
+      "stage": "statemodel",
+      "expected_exit_code": 1,
+      "output": "../human_statemodel_replay_1",
+      "cli_validation_passed": false
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] statemodel: state model checks failed; diagnostic outputs preserved\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "state_model.json": "cf3dd1148442bc618b1add851279e9aa60b8e20642c31bd75c2816bcfa0cb40f",
+        "model_check.json": "f0109b8eb4dc70b9eaa7b313956aefd14ca042052adc62b28724d17a5405811d"
+      },
+      "stage": "statemodel",
+      "expected_exit_code": 1,
+      "output": "../human_statemodel_replay_2",
+      "cli_validation_passed": false
+    }
+  ],
+  "new_llm_calls": 0,
+  "statemodel_results_are_reproduced_failures": true
+}

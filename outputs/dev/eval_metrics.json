@@ -40,8 +40,8 @@
   "passed": false,
   "missing_or_invalid": {
     "model": "ValueError: state model violates mandatory input constraints: invalid_state_set,invalid_transition_states",
-    "scenarios": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\outputs\\\\scenarios_dev\\\\scenario_report.json'",
-    "traceability": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\generated_tests\\\\test_manifest.json'"
+    "scenarios": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\.local\\\\publication\\\\A-N-07-Codyssey-Submission\\\\outputs\\\\scenarios_dev\\\\scenario_report.json'",
+    "traceability": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\.local\\\\publication\\\\A-N-07-Codyssey-Submission\\\\generated_tests\\\\test_manifest.json'"
   },
   "scenario_set": "dev",
   "evaluation_kind": "development"
