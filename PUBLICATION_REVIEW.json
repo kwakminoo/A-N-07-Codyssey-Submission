@@ -2,14 +2,14 @@
   "publication_allowed": true,
   "private_delivery_only": false,
   "approval_reference": "docs/PUBLIC_RELEASE_APPROVAL.json",
-  "authorization": "User confirmed provided materials, actual caches and derived outputs may be published for submission.",
-  "rights_unconfirmed": {},
+  "provided_materials_and_actual_caches_confirmed_by_user": true,
+  "independent_legal_verification": false,
   "exclusions": [
     "existing private Git history",
     "original photographs and mission transcription",
-    "credentials and personal machine information",
+    "credentials",
+    "personal machine information",
     "eval_data",
     "virtual environments"
-  ],
-  "independent_legal_verification": false
+  ]
 }

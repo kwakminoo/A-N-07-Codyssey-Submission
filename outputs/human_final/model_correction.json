@@ -1,0 +1,10 @@
+{
+  "source_call": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+  "source_output_preserved": "outputs/human_final/model_first_failed",
+  "root_cause_observed": "Incomplete nested JSON strings and missing phase transitions; first model schema success did not mean graph/DSL success.",
+  "fix_location": "generation constraints/escaped string examples/source-derived state checklist",
+  "model_check_formula_changed": false,
+  "generated_files_manually_edited": false,
+  "new_output": "outputs/model_corrected",
+  "new_cache": "llm_cache_model_corrected"
+}

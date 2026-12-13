@@ -1,0 +1,7 @@
+{
+  "command": "python -m aveval.evaluate --config outputs/human_final/challenge_configuration.yaml --output outputs/challenge_human_final --challenge spec_patch:outputs/challenge/spec_inputs",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] evaluate: ValueError: challenge patch must contain only software_requirements.csv\n",
+  "source_commit": "fbd72dccd2e5f259cb24daf80c810135e945e384"
+}

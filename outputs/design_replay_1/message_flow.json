@@ -1,0 +1,94 @@
+{
+  "messages": [
+    {
+      "message_id": "BARO_DATA",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-BARO",
+      "consumer_modules": [
+        "MOD-OBC"
+      ],
+      "period_ms": 40
+    },
+    {
+      "message_id": "BATT_DATA",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-BATT",
+      "consumer_modules": [
+        "MOD-OBC"
+      ],
+      "period_ms": 100
+    },
+    {
+      "message_id": "BEACON",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-OBC",
+      "consumer_modules": [
+        "MOD-RADIO"
+      ],
+      "period_ms": 1000
+    },
+    {
+      "message_id": "FAULT_EVT",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-OBC",
+      "consumer_modules": [
+        "MOD-RADIO"
+      ],
+      "period_ms": 0
+    },
+    {
+      "message_id": "GND_CMD",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-RADIO",
+      "consumer_modules": [
+        "MOD-OBC"
+      ],
+      "period_ms": 0
+    },
+    {
+      "message_id": "GNSS_DATA",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-GNSS",
+      "consumer_modules": [
+        "MOD-OBC"
+      ],
+      "period_ms": 200
+    },
+    {
+      "message_id": "IMU_DATA",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-IMU",
+      "consumer_modules": [
+        "MOD-OBC"
+      ],
+      "period_ms": 20
+    },
+    {
+      "message_id": "PYRO_CMD",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-OBC",
+      "consumer_modules": [
+        "MOD-PYRO"
+      ],
+      "period_ms": 0
+    },
+    {
+      "message_id": "STATE_EVT",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-OBC",
+      "consumer_modules": [
+        "MOD-RADIO"
+      ],
+      "period_ms": 0
+    },
+    {
+      "message_id": "TELEMETRY",
+      "call_id": "CALL-103f6a2ea3894513b4a091fd024d7a20",
+      "producer_module": "MOD-OBC",
+      "consumer_modules": [
+        "MOD-RADIO"
+      ],
+      "period_ms": 100
+    }
+  ]
+}

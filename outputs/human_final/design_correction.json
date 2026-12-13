@@ -1,0 +1,10 @@
+{
+  "stage": "design",
+  "original_call_id": "CALL-dee90b210d27484988182b77b3aa1f25",
+  "observed_failure": "consumer module node differs from interface destination",
+  "example": "STATE_EVT added FlightStateComponent on OBC although original consumers are RADIO-only",
+  "fix_location": "approved generation constraints, not generated JSON or original specification",
+  "validation_rule_changed": false,
+  "original_cache_and_rejection_preserved": true,
+  "next_cache": "llm_cache_design_corrected"
+}

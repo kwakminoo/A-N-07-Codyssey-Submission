@@ -1,0 +1,219 @@
+status: approved
+approved_by: kwakminoo
+approval_source: FINAL HUMAN DECISION & EXECUTION H01/H06
+stages:
+  design:
+    decisions_approved: true
+    external_permission: true
+    policy_reference: docs/EXTERNAL_API_POLICY.md
+    constraints:
+      human_conflict_adoptions: &id001
+      - conflict: C1
+        adopted_req: SRS-005
+        rejected_req: SRS-044
+        variable: fix
+        value: 3
+      - conflict: C2
+        adopted_req: SRS-008
+        rejected_req: SRS-009
+        variable: accel_z
+        value: 30
+      - conflict: C3
+        adopted_req: SRS-030
+        rejected_req: SRS-029
+        variable: voltage_v
+        value: 6.8
+      adoption_scope: Only the conflicting variable threshold is resolved; keep all
+        other conditions/sample counts from both source requirements. Do not change
+        original CSV/YAML.
+      generation_only_approval: true
+      human_safety_severities_and_invariants: Still AI proposals pending final human
+        approval; do not claim they are approved.
+      source_precedence: Provided interfaces.yaml/hardware.yaml wire types/units/ranges
+        are unchanged. Describe requirement/interface discrepancies rather than silently
+        correcting units or ranges.
+      module_placement_principles:
+      - Use only provided hardware nodes. Place sensor acquisition at corresponding
+        sensor nodes, radio receive at RADIO, PYRO actuation at PYRO, and flight decision/state/validation/telemetry
+        responsibilities on the provided processor.
+      - Maintain logical responsibility separation, component references and requirement
+        traceability; no invented actual equipment.
+      - GND_CMD producer is a RADIO receive module. Cover all ten interface messages
+        once with exact wire period_ms.
+      exact_wire_routes:
+        IMU_DATA:
+          producer_node: IMU
+          allowed_consumer_nodes:
+          - OBC
+          period_ms: 20
+        BARO_DATA:
+          producer_node: BARO
+          allowed_consumer_nodes:
+          - OBC
+          period_ms: 40
+        GNSS_DATA:
+          producer_node: GNSS
+          allowed_consumer_nodes:
+          - OBC
+          period_ms: 200
+        BATT_DATA:
+          producer_node: BATT
+          allowed_consumer_nodes:
+          - OBC
+          period_ms: 100
+        GND_CMD:
+          producer_node: RADIO
+          allowed_consumer_nodes:
+          - OBC
+          period_ms: 0
+        PYRO_CMD:
+          producer_node: OBC
+          allowed_consumer_nodes:
+          - PYRO
+          period_ms: 0
+        STATE_EVT:
+          producer_node: OBC
+          allowed_consumer_nodes:
+          - RADIO
+          period_ms: 0
+        FAULT_EVT:
+          producer_node: OBC
+          allowed_consumer_nodes:
+          - RADIO
+          period_ms: 0
+        TELEMETRY:
+          producer_node: OBC
+          allowed_consumer_nodes:
+          - RADIO
+          period_ms: 100
+        BEACON:
+          producer_node: OBC
+          allowed_consumer_nodes:
+          - RADIO
+          period_ms: 1000
+      corrective_feedback_from_actual_rejection:
+      - The prior proposal was rejected because an actual consumer module node was
+        outside the message consumers declared in interfaces.yaml. Every consumer_modules
+        entry must resolve through physical.modules.node_id to an allowed_consumer_nodes
+        value below; do not add OBC self-consumers to RADIO-only event messages.
+      - Node and module references are different namespaces. Check every producer_module
+        and consumer_modules ID against module.node_id before final response. Keep
+        exactly one producer per message.
+      - Keep computational flight-decision/state/validation responsibilities on OBC.
+        Sensor/actuator/radio I/O transport modules may have empty component_ids;
+        do not duplicate all OBC logical responsibilities on a radio transmitter.
+  statemodel:
+    decisions_approved: true
+    external_permission: true
+    policy_reference: docs/EXTERNAL_API_POLICY.md
+    constraints:
+      human_conflict_adoptions: *id001
+      adoption_scope: Only the conflicting variable threshold is resolved; keep all
+        other conditions/sample counts from both source requirements. Do not change
+        original CSV/YAML.
+      generation_only_approval: true
+      human_safety_severities_and_invariants: Still AI proposals pending final human
+        approval; do not claim they are approved.
+      source_precedence: Provided interfaces.yaml/hardware.yaml wire types/units/ranges
+        are unchanged. Describe requirement/interface discrepancies rather than silently
+        correcting units or ranges.
+      json_dsl_contract: '# JSON 모델 표현과 생성기 계약
+
+
+        FINAL MASTER의 기술 선택이다. guard/action은 JSON을 담은 문자열이며 임의 Python 식·함수 호출을 실행하지
+        않는다. 공식 파일 키와 CLI는 유지한다.
+
+
+        - guard: JSON bool 또는 `{"op":">=","args":[{"var":"payload.accel_z"},30]}`.
+        비교·논리·기본산술 연산은 whitelist로 검증한다.
+
+        - 변수: payload 필드, t_ms, state, memory 필드, previous.MESSAGE.field. previous는
+        상태와 무관한 직전 동종 입력이다.
+
+        - consecutive: key/message_id/condition/count를 명시한다. 다른 메시지는 횟수를 유지, 같은 종류의
+        false는0, 상태 변경은0으로 만든다. 같은 step의 반복 평가가 중복 증가시키지 않는다.
+
+        - age_ms: 특정 메시지의 마지막 수신 시각과 현재 시각 차이를 표현한다.
+
+        - action: JSON list의 emit/payload 또는 set/value. 메시지 payload는 표현식을 포함할 수 있다.
+
+        - event: 메시지 ID 또는 구현에서 정한 ANY. 주기/입력 처리·entry/memory는 명시된 추가 모델 키로 담고 지원하지
+        않는 구조는 거부한다.
+
+
+        이는 일반 인터프리터의 문법이다. 채택 수치·안전 정책·요구 기반 기대값·사람 검토를 자동 결정하지 않는다. 실제 모델 생성 전 사용자
+        판단/전송 승인을 확인하고, 생성 뒤 스키마·인용·모델 검사·사람 검토를 거친다. 실제 공식 코드 생성은 검토 게이트 이후다. 합성
+        개발 모델의 성공을 공식 비행 모델의 성공으로 보고하지 않는다.
+
+        '
+      design_quality: Use the exact declared JSON DSL, preserve original safety/state
+        conditions and adopted conflicting thresholds; generation is a proposal for
+        later hash-specific human review. Do not add unsupported expression operators
+        or authorize code generation.
+      supported_expression_operators:
+      - ==
+      - '!='
+      - <
+      - <=
+      - '>'
+      - '>='
+      - all
+      - any
+      - not
+      - +
+      - '-'
+      - abs
+      - consecutive
+      - age_ms
+      exact_expression_shapes:
+        variable:
+          var: payload.field OR memory.field OR previous.MESSAGE.field OR t_ms OR
+            state
+        binary:
+          op: '>='
+          args:
+          - var: payload.accel_z
+          - 30
+        all_any:
+          op: all
+          args:
+          - true
+          - true
+        consecutive:
+          op: consecutive
+          key: unique_condition_id
+          message_id: IMU_DATA
+          condition:
+            op: '>'
+            args:
+            - var: payload.accel_z
+            - 30
+          count: 5
+        age_ms:
+          op: age_ms
+          message_id: IMU_DATA
+        emit_action:
+          emit: MESSAGE_ID
+          payload: {}
+        set_action:
+          set: simple_memory_key
+          value:
+            var: payload.field
+      runtime_semantics:
+      - guard is a JSON bool or boolean expression, action is a JSON list of exact
+        emit/payload or set/value objects. Do not use and/or/eq/latest/get/exists/in/mul/div
+        operators or code strings.
+      - Auxiliary rules execute before transitions. Transition processing selects
+        the first matching transition in sorted TR-ID order; safety priorities and
+        mutually exclusive guards must be explicit, not accidental ordering.
+      - Event is one actual message ID or ANY. Model counters count only their own
+        message kind; false same-kind resets, other kinds retain count, state change
+        resets. previous.MESSAGE.field always means prior received same-kind payload
+        regardless of state. Cite SRS-002 only where actual consecutive/previous behavior
+        is expressed.
+      - age_ms computes time since the latest received message, or initial step time
+        when none has been received. Memory can retain latest received values via
+        declared message-specific rules, with explicit initial_memory values.
+      - rules have id/event/guard/action/req_ids/period_ms, state_entry_actions maps
+        actual state IDs to JSON action-list strings, initial_memory is an object.
+        No unapproved actual code execution.

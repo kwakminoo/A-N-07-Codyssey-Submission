@@ -1,0 +1,323 @@
+{
+  "initial_state": "PAD",
+  "states": [
+    {
+      "id": "APOGEE",
+      "terminal": false,
+      "safety": false
+    },
+    {
+      "id": "BOOST",
+      "terminal": false,
+      "safety": false
+    },
+    {
+      "id": "COAST",
+      "terminal": false,
+      "safety": false
+    },
+    {
+      "id": "DESCENT",
+      "terminal": false,
+      "safety": false
+    },
+    {
+      "id": "PAD",
+      "terminal": false,
+      "safety": false
+    },
+    {
+      "id": "RECOVERY",
+      "terminal": true,
+      "safety": false
+    },
+    {
+      "id": "SAFE",
+      "terminal": false,
+      "safety": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "TR-001",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-003",
+        "SRS-005"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003",
+        "srs:SRS-005"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-002",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-003",
+        "SRS-006"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003",
+        "srs:SRS-006"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-003",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-003"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-004",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "PAD",
+      "to": "BOOST",
+      "event": "IMU_DATA",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-007",
+        "SRS-008",
+        "SRS-011"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-007",
+        "srs:SRS-008",
+        "srs:SRS-011"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-005",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "BOOST",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-022",
+        "SRS-023"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-022",
+        "srs:SRS-023"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-006",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "BOOST",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-007",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "BOOST",
+      "to": "COAST",
+      "event": "IMU_DATA",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-010"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-010"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-008",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "BOOST",
+      "to": "APOGEE",
+      "event": "ANY",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-013",
+        "SRS-014",
+        "SRS-015"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-013",
+        "srs:SRS-014",
+        "srs:SRS-015"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-009",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "COAST",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-022",
+        "SRS-023"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-022",
+        "srs:SRS-023"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-010",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "COAST",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-011",
+      "call_id": "CALL-79f661d5ebcf416ebbf6600bf90814fe",
+      "from": "COAST",
+      "to": "APOGEE",
+      "event": "BARO_DATA",
+      "guard": "{",
+      "action": "[{",
+      "req_ids": [
+        "SRS-001",
+        "SRS-012",
+        "SRS-014",
+        "SRS-015"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-001",
+        "srs:SRS-012",
+        "srs:SRS-014",
+        "srs:SRS-015"
+      ],
+      "safety_critical": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "RULE-001",
+      "event": "GNSS_DATA",
+      "guard": "true",
+      "action": "[{",
+      "req_ids": [
+        "SRS-019], "
+      ],
+      "period_ms": 0
+    },
+    {
+      "id": "RULE-002",
+      "event": "BATT_DATA",
+      "guard": "true",
+      "action": "[{",
+      "req_ids": [],
+      "period_ms": 0
+    },
+    {
+      "id": "RULE-003",
+      "event": "BARO_DATA",
+      "guard": "true",
+      "action": "[{",
+      "req_ids": [],
+      "period_ms": 0
+    },
+    {
+      "id": "RULE-004",
+      "event": "ANY",
+      "guard": "true",
+      "action": "[{",
+      "req_ids": [
+        "SRS-032",
+        "SRS-034], "
+      ],
+      "period_ms": 100
+    },
+    {
+      "id": "RULE-005",
+      "event": "ANY",
+      "guard": "true",
+      "action": "[{",
+      "req_ids": [
+        "SRS-020",
+        "SRS-021], "
+      ],
+      "period_ms": 1000
+    }
+  ],
+  "state_entry_actions": {},
+  "initial_memory": {
+    "armed": false,
+    "last_gnss_fix": 0,
+    "last_batt_voltage": 0.0,
+    "last_altitude_m": 0.0,
+    "last_lat_deg": 0.0,
+    "last_lon_deg": 0.0,
+    "boost_start_ms": 0,
+    "pyro_fired": false
+  }
+}

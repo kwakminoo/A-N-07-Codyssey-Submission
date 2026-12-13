@@ -1,0 +1,7 @@
+scenario_set: eval
+evaluation_kind: mock_interface_only
+queries: data/queries_dev.jsonl
+search: outputs/search_dev
+trace: outputs/trace
+plant_scenarios: plant/plant_scenarios.json
+answer_key: outputs/human_final/mock_answer_development.json

@@ -1,0 +1,18 @@
+{
+  "design": {
+    "source": "llm_cache_design_corrected/f75ba078f13038a4e8d391553203b9b8af610e5e766448a18f393e641f0dc24d.json",
+    "default_cache": "llm_cache/f75ba078f13038a4e8d391553203b9b8af610e5e766448a18f393e641f0dc24d.json",
+    "sha256": "770754dc13a11adbeb866c835323058c31651ab940932eaedd8bb95988091e19",
+    "copied_original_live_bytes": true,
+    "prior_cache_files_changed": false
+  },
+  "statemodel": {
+    "source": "llm_cache_model_final/7a0962120a18379984e3a491042f053477423625a5b8c5ee8d14a6a898c6d18d.json",
+    "default_cache": "llm_cache/7a0962120a18379984e3a491042f053477423625a5b8c5ee8d14a6a898c6d18d.json",
+    "sha256": "55ca78f43772553cc69786e78b60bbc5767a4b753a2fbadb4f348e143ec4601b",
+    "copied_original_live_bytes": true,
+    "validation_status": "FAILED; diagnostic Replay only, not approved for use",
+    "initial_failed_output_moved_without_overwrite": "outputs/model_initial_failed",
+    "original_live_logs_merged_from": 4
+  }
+}

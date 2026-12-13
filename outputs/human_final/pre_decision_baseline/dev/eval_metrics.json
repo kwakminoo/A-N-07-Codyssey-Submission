@@ -1,0 +1,49 @@
+{
+  "gates": [
+    {
+      "name": "retrieval",
+      "count": 26,
+      "value": 0.8666666666666667,
+      "threshold": 0.8,
+      "passed": false,
+      "inference_errors": null,
+      "blocked_reason": "official error_log.csv is missing"
+    },
+    {
+      "name": "coverage",
+      "count": 47,
+      "value": 0.9791666666666666,
+      "threshold": 0.8958333333333334,
+      "passed": true
+    },
+    {
+      "name": "model",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0.9,
+      "passed": false
+    },
+    {
+      "name": "scenarios",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0.8333333333333334,
+      "passed": false
+    },
+    {
+      "name": "traceability",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 1.0,
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "missing_or_invalid": {
+    "model": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\outputs\\\\model\\\\model_check.json'",
+    "scenarios": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\outputs\\\\scenarios_dev\\\\scenario_report.json'",
+    "traceability": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\outputs\\\\model\\\\state_model.json'"
+  },
+  "scenario_set": "dev",
+  "evaluation_kind": "development"
+}

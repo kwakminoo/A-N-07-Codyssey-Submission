@@ -1,0 +1,421 @@
+{
+  "initial_state": "PAD",
+  "states": [],
+  "transitions": [
+    {
+      "id": "TR-001",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"payload.cmd\"},\"ARM\"]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},false]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.last_gnss_fix\"},3]},{\"op\":\">=\",\"args\":[{\"var\":\"memory.last_batt_voltage\"},7.0]}]}",
+      "action": "[{\"set\":\"armed\",\"value\":true}]",
+      "req_ids": [
+        "SRS-003",
+        "SRS-005"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003",
+        "srs:SRS-005"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-002",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{\"op\":\"==\",\"args\":[{\"var\":\"payload.cmd\"},\"DISARM\"]}",
+      "action": "[{\"set\":\"armed\",\"value\":false}]",
+      "req_ids": [
+        "SRS-003"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-003",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "PAD",
+      "to": "PAD",
+      "event": "GND_CMD",
+      "guard": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"payload.cmd\"},\"ARM\"]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},false]},{\"op\":\"any\",\"args\":[{\"op\":\"!=\",\"args\":[{\"var\":\"memory.last_gnss_fix\"},3]},{\"op\":\"<\",\"args\":[{\"var\":\"memory.last_batt_voltage\"},7.0]}]}]}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"ARM_REJECTED\",\"state\":\"PAD\"}}]",
+      "req_ids": [
+        "SRS-003",
+        "SRS-005",
+        "SRS-006"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-003",
+        "srs:SRS-005",
+        "srs:SRS-006"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-004",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "PAD",
+      "to": "BOOST",
+      "event": "IMU_DATA",
+      "guard": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},true]},{\"op\":\"consecutive\",\"key\":\"launch_detect\",\"message_id\":\"IMU_DATA\",\"condition\":{\"op\":\">=\",\"args\":[{\"var\":\"payload.accel_z\"},30]},\"count\":5}]}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-007",
+        "SRS-008"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-007",
+        "srs:SRS-008"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-005",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "BOOST",
+      "to": "COAST",
+      "event": "IMU_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"burnout_detect\",\"message_id\":\"IMU_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.accel_z\"},0]},\"count\":5}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-010",
+        "SRS-011"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-010",
+        "srs:SRS-011"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-006",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "BOOST",
+      "to": "APOGEE",
+      "event": "ANY",
+      "guard": "{\"op\":\">=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.boost_entry_t\"}]},25000]}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-011",
+        "SRS-013"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-011",
+        "srs:SRS-013"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-007",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "BOOST",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"IMU_LOST\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-022",
+        "SRS-023",
+        "SRS-026"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "srs:SRS-026"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-008",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "BOOST",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"LOW_BATT\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-009",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "COAST",
+      "to": "APOGEE",
+      "event": "BARO_DATA",
+      "guard": "{\"op\":\"all\",\"args\":[{\"op\":\"consecutive\",\"key\":\"apogee_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]},\"count\":5},{\"op\":\"<=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}]}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-012",
+        "SRS-022"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-012",
+        "srs:SRS-022"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-010",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "COAST",
+      "to": "APOGEE",
+      "event": "ANY",
+      "guard": "{\"op\":\">=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.boost_entry_t\"}]},25000]}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-013"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-013"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-011",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "COAST",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"IMU_LOST\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-022",
+        "SRS-023",
+        "SRS-026"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "srs:SRS-026"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-012",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "COAST",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"LOW_BATT\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-013",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "APOGEE",
+      "to": "DESCENT",
+      "event": "BARO_DATA",
+      "guard": "{\"op\":\"<=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-017",
+        "SRS-022"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-017",
+        "srs:SRS-022"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-014",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "APOGEE",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"IMU_LOST\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-022",
+        "SRS-023",
+        "SRS-026"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "srs:SRS-026"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-015",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "APOGEE",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"LOW_BATT\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-016",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "DESCENT",
+      "to": "RECOVERY",
+      "event": "BARO_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"landing_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<=\",\"args\":[{\"op\":\"abs\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]}]},0.1]},\"count\":50}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-018"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-018"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-017",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "DESCENT",
+      "to": "SAFE",
+      "event": "ANY",
+      "guard": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"IMU_LOST\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-022",
+        "SRS-023",
+        "SRS-026"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "srs:SRS-026"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-018",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "DESCENT",
+      "to": "SAFE",
+      "event": "BATT_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "action": "[{\"emit\":\"FAULT_EVT\",\"payload\":{\"code\":\"LOW_BATT\",\"state\":\"SAFE\"}}]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031"
+      ],
+      "safety_critical": true
+    },
+    {
+      "id": "TR-019",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "SAFE",
+      "to": "RECOVERY",
+      "event": "BARO_DATA",
+      "guard": "{\"op\":\"consecutive\",\"key\":\"safe_landing_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<=\",\"args\":[{\"op\":\"abs\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]}]},0.1]},\"count\":50}",
+      "action": "[]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-018",
+        "SRS-027"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-018",
+        "srs:SRS-027"
+      ],
+      "safety_critical": false
+    },
+    {
+      "id": "TR-020",
+      "call_id": "CALL-ff47c304fa1a4a1d9e368c842637fc9d",
+      "from": "SAFE",
+      "to": "SAFE",
+      "event": "BARO_DATA",
+      "guard": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"memory.pyro_fired\"},false]},{\"op\":\"consecutive\",\"key\":\"safe_pyro\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]},\"count\":5}]}",
+      "action": "[{\"emit\":\"PYRO_CMD\",\"payload\":{\"channel\":\"DROGUE\",\"duration_ms\":1000}},{\"set\":\"pyro_fired\",\"value\":true}]",
+      "req_ids": [
+        "SRS-002",
+        "SRS-014",
+        "SRS-015",
+        "SRS-025"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-002",
+        "srs:SRS-014",
+        "srs:SRS-015",
+        "srs:SRS-025"
+      ],
+      "safety_critical": true
+    }
+  ],
+  "rules": [],
+  "state_entry_actions": {
+    "PAD": "[]",
+    "BOOST": "[{\"set\":\"boost_entry_t\",\"value\":{\"var\":\"t_ms\"}}]",
+    "COAST": "[]",
+    "APOGEE": "[{\"emit\":\"PYRO_CMD\",\"payload\":{\"channel\":\"DROGUE\",\"duration_ms\":1000}},{\"set\":\"pyro_fired\",\"value\":true}]",
+    "DESCENT": "[]",
+    "RECOVERY": "[{\"emit\":\"BEACON\",\"payload\":{\"lat_deg\":{\"var\":\"memory.last_gnss_lat\"},\"lon_deg\":{\"var\":\"memory.last_gnss_lon\"}}}]",
+    "SAFE": "[]"
+  },
+  "initial_memory": {
+    "armed": false,
+    "pyro_fired": false,
+    "boost_entry_t": 0,
+    "last_imu_t": 0,
+    "last_baro_alt": 0,
+    "last_gnss_lat": 0,
+    "last_gnss_lon": 0,
+    "last_gnss_fix": 0,
+    "last_batt_voltage": 0
+  }
+}

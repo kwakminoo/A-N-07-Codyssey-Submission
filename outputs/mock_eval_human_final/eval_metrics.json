@@ -1,0 +1,56 @@
+{
+  "gates": [
+    {
+      "name": "retrieval",
+      "count": 26,
+      "value": 0.8666666666666667,
+      "threshold": 0.7,
+      "passed": true,
+      "inference_errors": 0
+    },
+    {
+      "name": "coverage",
+      "count": 48,
+      "value": 1.0,
+      "threshold": 0.8958333333333334,
+      "passed": true
+    },
+    {
+      "name": "model",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0.9,
+      "passed": false
+    },
+    {
+      "name": "scenarios",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0.6666666666666666,
+      "passed": false
+    },
+    {
+      "name": "traceability",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 1.0,
+      "passed": false
+    },
+    {
+      "name": "challenge_detection",
+      "count": 10,
+      "value": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "false_positives": 0
+    }
+  ],
+  "passed": false,
+  "missing_or_invalid": {
+    "model": "ValueError: state model violates mandatory input constraints: invalid_state_set,invalid_transition_states",
+    "scenarios": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\outputs\\\\scenarios_dev\\\\scenario_report.json'",
+    "traceability": "FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\generated_tests\\\\test_manifest.json'"
+  },
+  "scenario_set": "eval",
+  "evaluation_kind": "mock_interface_only"
+}

@@ -1,0 +1,52 @@
+{
+  "unreachable_states": [
+    "RECOVERY"
+  ],
+  "dead_ends": [
+    "DESCENT"
+  ],
+  "nondeterministic_pairs": [
+    [
+      "TR-006",
+      "TR-007"
+    ],
+    [
+      "TR-010",
+      "TR-011"
+    ],
+    [
+      "TR-001",
+      "TR-002",
+      "TR-003"
+    ]
+  ],
+  "transitions_without_req": [],
+  "safety_unmarked": [
+    "TR-021"
+  ],
+  "state_requirements_covered": 8,
+  "state_requirements_total": 10,
+  "passed": false,
+  "invalid_state_set": [],
+  "duplicate_state_ids": false,
+  "invalid_state_flags": [],
+  "duplicate_transition_ids": [],
+  "invalid_transition_states": [],
+  "invalid_expressions": [
+    "TR-001",
+    "TR-002",
+    "TR-003",
+    "TR-004",
+    "TR-005",
+    "TR-006",
+    "TR-007",
+    "TR-008",
+    "TR-009",
+    "TR-010",
+    "TR-011",
+    "TR-012",
+    "TR-013"
+  ],
+  "citation_errors": [],
+  "citation_check": "checked"
+}

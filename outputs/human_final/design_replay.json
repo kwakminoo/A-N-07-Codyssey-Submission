@@ -1,0 +1,37 @@
+{
+  "stage": "design",
+  "records": [
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] nodes=7 modules=7 messages=10\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "physical_arch.json": "7bead25adb662c5783fdda1d357121300881df3147ffa83ac7f4a9e35a9beb6c",
+        "message_flow.json": "6b1d4f72a269d6f9fec250c3e8dcf32159bb4fe052b6850496e8adb720030ee7"
+      },
+      "command": "python -m avagent.design --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm replay --cache-dir llm_cache_design_corrected --output outputs/design_replay_1"
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] nodes=7 modules=7 messages=10\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "sha256": {
+        "physical_arch.json": "7bead25adb662c5783fdda1d357121300881df3147ffa83ac7f4a9e35a9beb6c",
+        "message_flow.json": "6b1d4f72a269d6f9fec250c3e8dcf32159bb4fe052b6850496e8adb720030ee7"
+      },
+      "command": "python -m avagent.design --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm replay --cache-dir llm_cache_design_corrected --output outputs/design_replay_2"
+    }
+  ],
+  "identical_to_actual_live": true,
+  "cache_files_unchanged": 1
+}

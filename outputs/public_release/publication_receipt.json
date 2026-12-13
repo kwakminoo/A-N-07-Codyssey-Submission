@@ -1,0 +1,50 @@
+{
+  "repository_url": "https://github.com/kwakminoo/A-N-07-Codyssey-Submission",
+  "public": true,
+  "commit": "4e8b5a6b7091fedc9678a4357c128f5f406fe4ee",
+  "remote_head_matches": true,
+  "tracked_files": 284,
+  "manifest_entries": 283,
+  "manifest_sha256": "36e00f19261c8161111522b5d913d216395b3482828de5d32ac4b196628ecfdd",
+  "new_history_root": "74e8a347dcc1d4b925bc96da664b0c7dad3b22cb",
+  "original_private_history_copied": false,
+  "original_origin_still_private": true,
+  "actual_cache_files": 4,
+  "provided_files_sha256_passed": 28,
+  "archive_files_sha256_passed": 28,
+  "secret_and_personal_identifier_scan_matches": 0,
+  "public_pytest": {
+    "passed": 332,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 26.87,
+    "exit_code": 0
+  },
+  "public_replay": {
+    "runs": 2,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "sdk_key_network_calls": 0,
+    "matches_original_live": true
+  },
+  "public_compliance": {
+    "passed_groups": 6,
+    "failed_groups": 1,
+    "reason": "Privacy-redacted machine identifier in historical outputs/phase2_final/pytest.xml differs from preserved original hash; rules/baseline remain unchanged."
+  },
+  "private_source_compliance": {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Pass] Phase3-A offline boundary and Phase2 preservation\n[Deferred] Human conflict/safety decisions, exact-hash reviews and dependent official generation/scenario/evaluation runs\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n"
+  },
+  "missing_formal_artifacts": 18,
+  "review_required": 7,
+  "review_pending": 7,
+  "publication_scope_confirmation": "docs/PUBLIC_RELEASE_APPROVAL.json",
+  "packaging_corrections": [
+    "Fixed verification launcher relative Python path before running real checks.",
+    "Added explicit ignore exceptions for public verification reports after finding them absent from Git index; verified all 284 payload files were subsequently published."
+  ]
+}

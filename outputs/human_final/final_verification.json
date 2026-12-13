@@ -1,0 +1,26 @@
+{
+  "provided_sha256": 28,
+  "phase2_preserved_sha256": 22,
+  "prior_phase3a_preserved_sha256": 7,
+  "original_review_hashes_preserved": 7,
+  "new_message_rows": 10,
+  "failed_model_not_in_acceptance_queue": true,
+  "blocked_codegen_folder_absent": true,
+  "official_generated_flight_code_absent": true,
+  "compliance": {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Pass] Phase3-A offline boundary and Phase2 preservation\n[Deferred] Human safety/invariant/direct-test/review-policy decisions, new artifact reviews and dependent code/scenario/evaluation runs\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  },
+  "notebook": {
+    "executed_code_cells": 3,
+    "python": "3.11.9",
+    "exit_code": 0,
+    "environment_warnings": [
+      "Windows selector fallback",
+      "local kernel TCP warning"
+    ]
+  },
+  "cache_files": 12
+}

@@ -1,25 +1,39 @@
 status: approved
 approved_by: user_current_chat
-approved_at: '2026-12-13 KST'
+approved_at: 2026-12-13 KST
 policy_reference: docs/DECISIONS.md
-decision_ids: [D19, D20]
+decision_ids:
+- D19
+- D20
 numeric_direction: element_in_requirements
 rules:
   conflicts:
     grouping: same_explicit_technical_variable
     comparison: different_values_with_comparable_meaning_units_and_application_conditions
     parent_relationship: supporting_evidence_not_a_required_condition
-    exclude: [requirement_id_digits, sample_counts, periods, ranges, unrelated_variables]
+    exclude:
+    - requirement_id_digits
+    - sample_counts
+    - periods
+    - ranges
+    - unrelated_variables
     context: distinguish_absolute_value_relative_difference_and_flight_phase
   unrefined:
     definition: non_srs_requirement_without_direct_child
   interface_mismatches:
     source: original_interfaces_and_hardware_yaml
-    compare: [unit, range, period_ms]
+    compare:
+    - unit
+    - range
+    - period_ms
     field_type: separate_advisory_quality_check
     aggregation: one_candidate_per_message_and_field_with_all_differences
   numerical_inference:
-    status: approved_direction_pending_human_conflict_adoption
+    status: approved_direction_and_human_conflict_adoption
     comparison: generated_technical_claim_against_cited_variable_unit_meaning_and_condition
     missing_requirement_numbers_in_element: not_an_inference_error
-    exclude: [identifier_digits, evidence_chunk_identifiers, call_identifiers]
+    exclude:
+    - identifier_digits
+    - evidence_chunk_identifiers
+    - call_identifiers
+conflict_adoption_reference: docs/REPORT.md

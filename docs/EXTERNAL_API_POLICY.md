@@ -29,3 +29,10 @@ Phase3-A, 자동 검증, 단위 시험에서는 실제 API 호출을 하지 않�
 ## FINAL MASTER 실행 계약
 
 전체Phase개발범위확장은외부전송승인의자동확대가아니다. design/statemodel은generation_policy의각stage판단승인과전송승인, 실제선정청크·채택기준·설계근거범위가확인되어야Live를실행한다. Phase2 config의external_permission=true만으로후속호출을열지않는다. FINAL_HUMAN_REVIEW H06에정확한후속전송범위를요청했고답변전에는pending이다. 독립구현과mock/합성시험, 실제캐시만사용하는Replay경계검증은가능하다. 새후속Live를수행하지않은상태를성공으로보고하지않는다.
+
+
+## FINAL HUMAN DECISION & EXECUTION H06 — 사용자 확정
+
+사용자는 제공 교육용 하드웨어 기반 설계, 기능 분리와 추적성 유지, 기존 NVIDIA API 사용, Phase3-B/3-C 생성에 필요한 교육용 명세·설계 근거 전송을 직접 승인했다. 이전 H06 답변 대기는 이 범위에서 대체한다. configs/generation_policy.yaml의 design/statemodel decisions_approved/external_permission은 **생성 제안 실행의 승인**이며 최종 설계 수용·안전 심각도·불변식·직접시험·새 생성물 검토 통과가 아니다.
+
+전송 대상은 기존 선정 교육용 requirements/chunks 근거, 첫 Live 논리 아키텍처, 원본 interfaces/hardware, 이번 사용자 채택 fix3/accel_z30/voltage_v6.8과 나머지 조건 보존, 필요한 모듈 배치 원칙·JSON DSL 계약이다. 소스코드 전체·원본사진·사진전사본 전체·개인정보·인증정보·평가자료·불필요 데이터는 보내지 않는다. 별도 상충 제한이 발견되면 중단한다. 지정 모델/endpoint/OpenAI SDK/단일 avagent.llm.generate·최대3시도·Live/Replay 구분을 유지한다. 과거 cache/출력과 분리한 후속 cache에 기록하며 Replay에서 키/SDK/네트워크를 호출하지 않는다.

@@ -1,19 +1,11 @@
 {
   "required": 7,
-  "reviewed": 0,
-  "pending": [
-    "FN-004",
-    "FN-008",
-    "FN-012",
-    "FN-013",
-    "LC-003",
-    "LC-005",
-    "LC-007"
-  ],
+  "reviewed": 7,
+  "pending": [],
   "invalid": [],
-  "passed": false,
-  "review_queue_sha256": "bbdcd2e4edd60b8914adcbdb1664a69991a86bc90acdc78efb99881f94ef1c3f",
-  "review_records_sha256": "06455a5ac1d8350fb15c4d16a055472d0ca96f5241c52081bdbb2674d0e069d0",
-  "review_context_sha256": "fd9b5952ee1062afae3e70ad1c685d19a7c8b7bcf4c34993318a55940a02171c",
+  "passed": true,
+  "review_queue_sha256": "2be3d356c905c164546ef3a3e64123048bae72d8cb59f4fe8523abc4255764e8",
+  "review_records_sha256": "a51130a5eef502a38375f593d0f30019a32d2edb5599b8640d45d8a9cb5776eb",
+  "review_context_sha256": "55f36761833ecdfba62ac94c6f1d85faffc8dcce4a8f72e5af5f34f61d3c65a6",
   "invalid_hashes": []
 }

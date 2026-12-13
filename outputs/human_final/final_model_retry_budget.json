@@ -1,0 +1,12 @@
+{
+  "prior_actual_model_calls": 3,
+  "remaining_network_calls": 1,
+  "max_retries_this_invocation": 0,
+  "reason": "Last allowed retry within initial plus three retries; earlier complete graph still had mixed JSON escaping and dotted set keys.",
+  "previous_official_model_passed": true,
+  "previous_state_coverage": "10/10",
+  "previous_extra_invalid_expression": [
+    "TR-001"
+  ],
+  "model_or_safety_approval": false
+}

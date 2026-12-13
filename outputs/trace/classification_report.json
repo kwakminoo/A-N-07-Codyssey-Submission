@@ -1,0 +1,194 @@
+{
+  "decision_status": "approved_rules",
+  "policy_sha256": "9cdf308e074f04fb51bd6b65be330d967aeba34e4e3a1816e9392aec0eb65a01",
+  "approved_by": "user_current_chat",
+  "counts": {
+    "current": {
+      "검색 실패": 4
+    },
+    "historical": {
+      "추론 오류": 60,
+      "형식 오류": 1
+    },
+    "review": {}
+  },
+  "events": 65,
+  "numeric_direction": "element_in_requirements",
+  "numeric_check_status": "checked_with_unexamined",
+  "numeric_blocked_reason": null,
+  "numeric_unexamined": [
+    {
+      "artifact_id": "TR-001",
+      "text": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"payload.cmd\"},\"ARM\"]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},false]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.last_gnss_fix\"},3]},{\"op\":\">=\",\"args\":[{\"var\":\"memory.last_batt_voltage\"},7.0]}]}",
+      "values": [
+        3.0,
+        7.0
+      ]
+    },
+    {
+      "artifact_id": "TR-003",
+      "text": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"payload.cmd\"},\"ARM\"]},{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},false]},{\"op\":\"any\",\"args\":[{\"op\":\"!=\",\"args\":[{\"var\":\"memory.last_gnss_fix\"},3]},{\"op\":\"<\",\"args\":[{\"var\":\"memory.last_batt_voltage\"},7.0]}]}]}",
+      "values": [
+        3.0,
+        7.0
+      ]
+    },
+    {
+      "artifact_id": "TR-004",
+      "text": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"memory.armed\"},true]},{\"op\":\"consecutive\",\"key\":\"launch_detect\",\"message_id\":\"IMU_DATA\",\"condition\":{\"op\":\">=\",\"args\":[{\"var\":\"payload.accel_z\"},30]},\"count\":5}]}",
+      "values": [
+        30.0,
+        5.0
+      ]
+    },
+    {
+      "artifact_id": "TR-005",
+      "text": "{\"op\":\"consecutive\",\"key\":\"burnout_detect\",\"message_id\":\"IMU_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.accel_z\"},0]},\"count\":5}",
+      "values": [
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "artifact_id": "TR-006",
+      "text": "{\"op\":\">=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.boost_entry_t\"}]},25000]}",
+      "values": [
+        25000.0
+      ]
+    },
+    {
+      "artifact_id": "TR-007",
+      "text": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "values": [
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-008",
+      "text": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "values": [
+        6.8,
+        10.0
+      ]
+    },
+    {
+      "artifact_id": "TR-009",
+      "text": "{\"op\":\"all\",\"args\":[{\"op\":\"consecutive\",\"key\":\"apogee_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]},\"count\":5},{\"op\":\"<=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}]}",
+      "values": [
+        5.0,
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-010",
+      "text": "{\"op\":\">=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.boost_entry_t\"}]},25000]}",
+      "values": [
+        25000.0
+      ]
+    },
+    {
+      "artifact_id": "TR-011",
+      "text": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "values": [
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-012",
+      "text": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "values": [
+        6.8,
+        10.0
+      ]
+    },
+    {
+      "artifact_id": "TR-013",
+      "text": "{\"op\":\"<=\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "values": [
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-014",
+      "text": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "values": [
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-015",
+      "text": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "values": [
+        6.8,
+        10.0
+      ]
+    },
+    {
+      "artifact_id": "TR-016",
+      "text": "{\"op\":\"consecutive\",\"key\":\"landing_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<=\",\"args\":[{\"op\":\"abs\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]}]},0.1]},\"count\":50}",
+      "values": [
+        0.1,
+        50.0
+      ]
+    },
+    {
+      "artifact_id": "TR-017",
+      "text": "{\"op\":\">\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"t_ms\"},{\"var\":\"memory.last_imu_t\"}]},200]}",
+      "values": [
+        200.0
+      ]
+    },
+    {
+      "artifact_id": "TR-018",
+      "text": "{\"op\":\"consecutive\",\"key\":\"low_batt\",\"message_id\":\"BATT_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.voltage_v\"},6.8]},\"count\":10}",
+      "values": [
+        6.8,
+        10.0
+      ]
+    },
+    {
+      "artifact_id": "TR-019",
+      "text": "{\"op\":\"consecutive\",\"key\":\"safe_landing_detect\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<=\",\"args\":[{\"op\":\"abs\",\"args\":[{\"op\":\"-\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]}]},0.1]},\"count\":50}",
+      "values": [
+        0.1,
+        50.0
+      ]
+    },
+    {
+      "artifact_id": "TR-020",
+      "text": "{\"op\":\"all\",\"args\":[{\"op\":\"==\",\"args\":[{\"var\":\"memory.pyro_fired\"},false]},{\"op\":\"consecutive\",\"key\":\"safe_pyro\",\"message_id\":\"BARO_DATA\",\"condition\":{\"op\":\"<\",\"args\":[{\"var\":\"payload.altitude_m\"},{\"var\":\"previous.BARO_DATA.altitude_m\"}]},\"count\":5}]}",
+      "values": [
+        5.0
+      ]
+    }
+  ],
+  "numeric_exclusions": {
+    "SRS-044": [
+      [
+        "fix",
+        2.0
+      ]
+    ],
+    "SRS-009": [
+      [
+        "accel_z",
+        25.0
+      ]
+    ],
+    "SRS-029": [
+      [
+        "voltage_v",
+        6.6
+      ]
+    ]
+  },
+  "deduplication": "one incident per scope/call_id/artifact_type/artifact identity/error_type; combined reasons; Replay does not duplicate historical incidents",
+  "gate_scope": "Only current rule inference errors from retained artifacts belong to the current-output retrieval gate; historical rejected elements are separate",
+  "limitations": [
+    "Approved numeric direction does not adopt conflict values or approve artifacts",
+    "Only explicit named-field technical claims in name/inputs/outputs/guard/action/value/parameters are compared; no missing requirement number is itself an error",
+    "Literal units/operators, absolute versus delta, explicit trigger states and armed/unarmed conditions are compared; unsupported natural language or unbound numbers are unexamined",
+    "No unit conversion or general semantic inference is claimed; identifiers and unit exponents are not technical assertions",
+    "No human review approval or missing model/test artifact is synthesized"
+  ]
+}

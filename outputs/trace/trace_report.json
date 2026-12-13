@@ -1,15 +1,13 @@
 {
   "summary": {
     "requirements": 48,
-    "linked": 47,
-    "uncovered": 1,
+    "linked": 48,
+    "uncovered": 0,
     "unrefined": 4,
     "conflicts": 3,
     "interface_mismatches": 3
   },
-  "uncovered_requirements": [
-    "SRS-002"
-  ],
+  "uncovered_requirements": [],
   "unrefined_requirements": [
     "SYS-013",
     "SYS-014",
@@ -148,7 +146,7 @@
     }
   ],
   "decision_status": "approved_rules",
-  "policy_sha256": "8631aad6f30b2ebfbaaf852c4ba87a9400ee78409c62b60c9bd3d7d568bca127",
+  "policy_sha256": "9cdf308e074f04fb51bd6b65be330d967aeba34e4e3a1816e9392aec0eb65a01",
   "approved_by": "user_current_chat",
   "extraction_rules": [
     "same explicit technical variable, literal unit, comparable direction/context and overlapping explicit trigger states; parent is evidence, not a required equality",

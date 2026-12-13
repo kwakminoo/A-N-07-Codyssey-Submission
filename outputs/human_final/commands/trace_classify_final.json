@@ -1,0 +1,7 @@
+{
+  "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --model outputs/model --review outputs/review --output outputs/trace",
+  "exit_code": 0,
+  "stdout": "[Pass] decision_status=approved_rules events=65 numeric_check_status=checked_with_unexamined\n",
+  "stderr": "",
+  "source_commit": "90559adfc4dbbb8a357d0a64abce69f3ac51768d"
+}

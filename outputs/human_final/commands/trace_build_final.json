@@ -1,0 +1,7 @@
+{
+  "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --model outputs/model --output outputs/trace",
+  "exit_code": 0,
+  "stdout": "[Pass] requirements=48 linked=48\n",
+  "stderr": "",
+  "source_commit": "90559adfc4dbbb8a357d0a64abce69f3ac51768d"
+}

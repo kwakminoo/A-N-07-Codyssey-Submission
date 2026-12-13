@@ -163,6 +163,11 @@ def evaluate_artifacts(config, root):
         keys = ("passed", "unreachable_states", "dead_ends", "nondeterministic_pairs", "transitions_without_req", "state_requirements_covered", "state_requirements_total")
         if any(report[key] != actual[key] for key in keys) or type(report["passed"]) is not bool:
             raise ValueError("model report disagrees with actual model")
+        invalid = ("invalid_state_set", "duplicate_state_ids", "invalid_state_flags", "duplicate_transition_ids",
+                   "invalid_transition_states", "invalid_expressions", "safety_unmarked")
+        failures = [key for key in invalid if actual.get(key)]
+        if failures:
+            raise ValueError("state model violates mandatory input constraints: " + ",".join(failures))
         count = report["state_requirements_covered"]
         return count, count / 10, report["passed"] and report["state_requirements_total"] == 10 and count >= 9, {}
 

@@ -1,0 +1,18 @@
+{
+  "pytest": {
+    "command": "python -m pytest -q --junitxml=outputs/human_final/pytest_checkpoint.xml",
+    "exit_code": 0,
+    "stdout_excerpt": "332 passed in 29.27s"
+  },
+  "previous_regression_failure": {
+    "junit": "outputs/human_final/pytest_pre_generation.xml",
+    "passed": 331,
+    "failed": 1,
+    "reason": "Evaluator test assumed the official error log was still missing; replaced global dependency with isolated missing-log fixture, preserving the original rejection condition."
+  },
+  "focused_evaluator": {
+    "passed": 17,
+    "seconds": 3.33
+  },
+  "new_official_code_generated": false
+}

@@ -12,6 +12,8 @@ import yaml
 from pydantic import ValidationError
 
 from avagent.schemas import Architecture
+from avagent.stage_common import parse_expression
+from avagent.stage_schemas import StateModel
 from avspec.files import read_jsonl, write_json
 from avtrace.check import ID, NUMBER, compatible_constraints, detect_candidates, numeric_values, threshold
 from avtrace.common import elements, policy, policy_metadata, read_json, requirements, source_documents, write_csv
@@ -232,20 +234,51 @@ def classify_errors(spec, search, arch, model=None, review=None, index=Path("out
                             "evidence": json.dumps(evidence, ensure_ascii=False, sort_keys=True), "detected_by": detected,
                             "event_scope": scope, "call_id": call_id}
 
-    try:
-        Architecture.model_validate(arch_value)
-    except ValidationError as exc:
+    for schema, value, filename in ((Architecture, arch_value, "architecture.json"), (StateModel, model_value, "state_model.json")):
+        if value is None:
+            continue
+        errors = []
+        try:
+            schema.model_validate(value)
+        except ValidationError as exc:
+            errors.extend(exc.errors(include_url=False, include_context=False))
+        model_calls = set()
+        if schema is StateModel:
+            expressions = []
+            for collection in ("transitions", "rules"):
+                rows = value.get(collection, [])
+                if not isinstance(rows, list):
+                    continue
+                for position, row in enumerate(rows):
+                    if not isinstance(row, dict):
+                        continue
+                    if collection == "transitions" and isinstance(row.get("call_id"), str) and row["call_id"]:
+                        model_calls.add(row["call_id"])
+                    for field in ("guard", "action"):
+                        expressions.append(((collection, position, field), row.get(field), field))
+            entries = value.get("state_entry_actions", {})
+            if isinstance(entries, dict):
+                expressions.extend((("state_entry_actions", state), action, "action") for state, action in entries.items())
+            for location, expression, field in expressions:
+                if not isinstance(expression, str):
+                    continue
+                try:
+                    parse_expression(expression, field)
+                except ValueError as exc:
+                    errors.append({"loc": location, "type": "json_expression", "msg": str(exc)})
         grouped = {}
-        for error in exc.errors(include_url=False, include_context=False):
+        for error in errors:
             location = error["loc"]
-            item = arch_value.get(location[0], []) if location else []
+            item = value.get(location[0], []) if location else []
             item = item[location[1]] if len(location) > 1 and isinstance(location[1], int) and location[1] < len(item) else {}
             call_id = item.get("call_id", "") if isinstance(item, dict) else ""
             if not isinstance(call_id, str):
                 call_id = ""
+            if not call_id and len(model_calls) == 1:
+                call_id = next(iter(model_calls))
             grouped.setdefault(call_id, []).append(error)
         for call_id, errors in grouped.items():
-            add(call_id or "architecture.json", "형식 오류", {"reason": "current_schema_error", "errors": errors}, call_id=call_id,
+            add(call_id or filename, "형식 오류", {"reason": "current_schema_error", "errors": errors}, call_id=call_id,
                 identity=["current", call_id, "형식 오류"])
 
     for failure in retrieval_failures(search):

@@ -1,0 +1,50 @@
+{
+  "decision_status": "approved_rules",
+  "policy_sha256": "9cdf308e074f04fb51bd6b65be330d967aeba34e4e3a1816e9392aec0eb65a01",
+  "approved_by": "user_current_chat",
+  "counts": {
+    "current": {
+      "검색 실패": 4,
+      "요구사항 누락": 1
+    },
+    "historical": {
+      "추론 오류": 44,
+      "형식 오류": 1
+    },
+    "review": {}
+  },
+  "events": 50,
+  "numeric_direction": "element_in_requirements",
+  "numeric_check_status": "checked",
+  "numeric_blocked_reason": null,
+  "numeric_unexamined": [],
+  "numeric_exclusions": {
+    "SRS-044": [
+      [
+        "fix",
+        2.0
+      ]
+    ],
+    "SRS-009": [
+      [
+        "accel_z",
+        25.0
+      ]
+    ],
+    "SRS-029": [
+      [
+        "voltage_v",
+        6.6
+      ]
+    ]
+  },
+  "deduplication": "one incident per scope/call_id/artifact_type/artifact identity/error_type; combined reasons; Replay does not duplicate historical incidents",
+  "gate_scope": "Only current rule inference errors from retained artifacts belong to the current-output retrieval gate; historical rejected elements are separate",
+  "limitations": [
+    "Approved numeric direction does not adopt conflict values or approve artifacts",
+    "Only explicit named-field technical claims in name/inputs/outputs/guard/action/value/parameters are compared; no missing requirement number is itself an error",
+    "Literal units/operators, absolute versus delta, explicit trigger states and armed/unarmed conditions are compared; unsupported natural language or unbound numbers are unexamined",
+    "No unit conversion or general semantic inference is claimed; identifiers and unit exponents are not technical assertions",
+    "No human review approval or missing model/test artifact is synthesized"
+  ]
+}

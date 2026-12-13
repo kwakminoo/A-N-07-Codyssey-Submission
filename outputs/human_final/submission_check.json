@@ -1,0 +1,31 @@
+{
+  "candidate": ".local/human_final/submission_private_final",
+  "zip": ".local/human_final/submission_private_final.zip",
+  "manifest_entries": 410,
+  "manifest_sha256": "07bdd8c6350fc72386285f0e71bf81845c2ba475dabc6cd4d9463c63a15818fc",
+  "zip_sha256": "9c403e8893de1318e7f4a4e97777f07d1703ce61f203680c0cc4f3b636fef3b1",
+  "zip_bytes": 1152143,
+  "all_file_and_zip_hashes_verified": true,
+  "actual_credential_matches": 0,
+  "provided_archive_files_added_unchanged": 28,
+  "first_cache_placeholder_preserved": true,
+  "actual_cache_files": 12,
+  "file_presence_missing": [
+    "generated",
+    "generated_tests",
+    "designed_tests",
+    "outputs/tests/junit.xml",
+    "outputs/scenarios_dev/scenario_report.json",
+    "outputs/closed_loop/closed_loop_report.json",
+    "outputs/eval/eval_metrics.json",
+    "outputs/eval/eval_run.json",
+    "generated/flight_fsm.py",
+    "generated/codegen_manifest.json",
+    "generated_tests/test_manifest.json"
+  ],
+  "file_presence_complete": false,
+  "model_files_present_but_full_validation_failed": true,
+  "mission_completion": "PARTIAL/BLOCKED",
+  "publicly_published_this_bundle": false,
+  "receipt_written_after_bundle": true
+}

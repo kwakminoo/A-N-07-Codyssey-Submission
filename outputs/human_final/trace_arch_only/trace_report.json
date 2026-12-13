@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "requirements": 48,
+    "linked": 47,
+    "uncovered": 1,
+    "unrefined": 4,
+    "conflicts": 3,
+    "interface_mismatches": 3
+  },
+  "uncovered_requirements": [
+    "SRS-002"
+  ],
+  "unrefined_requirements": [
+    "SYS-013",
+    "SYS-014",
+    "SYS-015",
+    "SYS-016"
+  ],
+  "conflicts": [
+    {
+      "req_a": "SRS-005",
+      "req_b": "SRS-044",
+      "parameter": "fix",
+      "value_a": 3.0,
+      "value_b": 2.0,
+      "comparison_context": "absolute",
+      "unit": "",
+      "parents": [
+        "SYS-003",
+        "SYS-003"
+      ],
+      "conditions": [
+        {
+          "operator": "eq",
+          "phases": [
+            "PAD"
+          ],
+          "condition": ""
+        },
+        {
+          "operator": "ge",
+          "phases": [
+            "PAD"
+          ],
+          "condition": ""
+        }
+      ]
+    },
+    {
+      "req_a": "SRS-008",
+      "req_b": "SRS-009",
+      "parameter": "accel_z",
+      "value_a": 30.0,
+      "value_b": 25.0,
+      "comparison_context": "absolute",
+      "unit": "m/s^2",
+      "parents": [
+        "SYS-004",
+        "SYS-004"
+      ],
+      "conditions": [
+        {
+          "operator": "ge",
+          "phases": [
+            "PAD"
+          ],
+          "condition": "armed"
+        },
+        {
+          "operator": "threshold",
+          "phases": [
+            "PAD"
+          ],
+          "condition": ""
+        }
+      ]
+    },
+    {
+      "req_a": "SRS-029",
+      "req_b": "SRS-030",
+      "parameter": "voltage_v",
+      "value_a": 6.6,
+      "value_b": 6.8,
+      "comparison_context": "absolute",
+      "unit": "V",
+      "parents": [
+        "SYS-010",
+        "SYS-010"
+      ],
+      "conditions": [
+        {
+          "operator": "lt",
+          "phases": [
+            "APOGEE",
+            "BOOST",
+            "COAST",
+            "DESCENT"
+          ],
+          "condition": ""
+        },
+        {
+          "operator": "lt",
+          "phases": [],
+          "condition": ""
+        }
+      ]
+    }
+  ],
+  "interface_mismatches": [
+    {
+      "message_id": "BARO_DATA",
+      "field": "altitude_m",
+      "source_a": "SRS-042",
+      "source_b": "interfaces.yaml",
+      "detail": "range [-500.0, 12000.0] != [0, 5000]",
+      "sources": [
+        "SRS-042"
+      ]
+    },
+    {
+      "message_id": "IMU_DATA",
+      "field": "accel_z",
+      "source_a": "SRS-040",
+      "source_b": "interfaces.yaml",
+      "detail": "unit g != m/s^2",
+      "sources": [
+        "SRS-040"
+      ]
+    },
+    {
+      "message_id": "TELEMETRY",
+      "field": "batt_v",
+      "source_a": "SRS-048",
+      "source_b": "interfaces.yaml",
+      "detail": "unit mV != V",
+      "sources": [
+        "SRS-048"
+      ]
+    }
+  ],
+  "interface_type_advisories": [
+    {
+      "message_id": "TELEMETRY",
+      "field": "batt_v",
+      "source": "SRS-048",
+      "detail": "type int != float",
+      "official_gate": false
+    }
+  ],
+  "decision_status": "approved_rules",
+  "policy_sha256": "9cdf308e074f04fb51bd6b65be330d967aeba34e4e3a1816e9392aec0eb65a01",
+  "approved_by": "user_current_chat",
+  "extraction_rules": [
+    "same explicit technical variable, literal unit, comparable direction/context and overlapping explicit trigger states; parent is evidence, not a required equality",
+    "absolute and relative-delta thresholds are separate; sample counts excluded",
+    "official interface differences are unit/range/period; type differences are separate advisory only; no unit conversion",
+    "direct parent graph for CON/SYS unrefined requirements"
+  ],
+  "limitations": [
+    "Natural language extraction is conservative, not a general semantic proof",
+    "Only named interface fields, supported literal wording, explicit trigger states and armed/unarmed conditions are extracted",
+    "Unstated or unsupported semantic conditions require review; rule approval does not adopt conflict values or accept generated artifacts"
+  ]
+}

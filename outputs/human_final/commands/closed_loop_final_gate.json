@@ -1,0 +1,7 @@
+{
+  "command": "python -m avmbd.run_closed_loop --codegen generated --plant plant --scenarios plant/plant_scenarios.json --output outputs/closed_loop",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] closed loop: ValueError: human safety invariant approval is pending\n",
+  "source_commit": "fbd72dccd2e5f259cb24daf80c810135e945e384"
+}

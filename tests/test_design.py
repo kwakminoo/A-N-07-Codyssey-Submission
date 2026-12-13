@@ -63,8 +63,10 @@ def test_design_rejects_mutated_relationships(design_inputs, mutation):
 def test_phase2_permission_does_not_authorize_design_live(tmp_path, monkeypatch):
     from avagent import design
     monkeypatch.setattr(design, "generate", lambda *a, **k: pytest.fail("generation must not start"))
+    policy = tmp_path / "pending_policy.json"
+    policy.write_text(json.dumps({"status": "pending", "approved_by": None, "stages": {"design": {"decisions_approved": False, "external_permission": False}}}), encoding="utf-8")
     out = tmp_path / "out"
-    assert main(["--config", str(ROOT / "configs/agent.yaml"), "--arch", str(ROOT / "outputs/arch"), "--spec", str(ROOT / "outputs/spec"), "--llm", "live", "--output", str(out)]) == 1
+    assert main(["--config", str(ROOT / "configs/agent.yaml"), "--arch", str(ROOT / "outputs/arch"), "--spec", str(ROOT / "outputs/spec"), "--policy", str(policy), "--llm", "live", "--output", str(out)]) == 1
     assert not out.exists()
 
 

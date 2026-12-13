@@ -1,0 +1,7 @@
+{
+  "command": "python -m avmbd.codegen --model outputs/model --flow outputs/design --review outputs/review --output outputs/human_final/blocked_codegen",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] codegen: human review policy approval is pending\n",
+  "source_commit": "35ec4522c9c72c2525e555c1a5d5eee7d94bb300"
+}

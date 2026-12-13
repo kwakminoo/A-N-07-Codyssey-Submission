@@ -1,0 +1,7 @@
+{
+  "command": "python -m avagent.design --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm live --cache-dir llm_cache_design --output outputs/design",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] design: design relationship validation failed; rejection preserved\n",
+  "source_commit": "ead98a86e636b249a42b47f78427ab58d43807b6"
+}

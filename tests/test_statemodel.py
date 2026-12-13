@@ -74,8 +74,10 @@ def test_terminal_and_official_state_set_are_separate_constraints(model_inputs):
 def test_state_live_requires_stage_permission_before_generation(tmp_path, monkeypatch):
     from avagent import statemodel
     monkeypatch.setattr(statemodel, "generate", lambda *a, **k: pytest.fail("generation must not start"))
+    policy = tmp_path / "pending_policy.json"
+    policy.write_text(json.dumps({"status": "pending", "approved_by": None, "stages": {"statemodel": {"decisions_approved": False, "external_permission": False}}}), encoding="utf-8")
     output = tmp_path / "out"
-    assert main(["--config", str(ROOT / "configs/agent.yaml"), "--arch", str(ROOT / "outputs/arch"), "--spec", str(ROOT / "outputs/spec"), "--llm", "live", "--output", str(output)]) == 1
+    assert main(["--config", str(ROOT / "configs/agent.yaml"), "--arch", str(ROOT / "outputs/arch"), "--spec", str(ROOT / "outputs/spec"), "--policy", str(policy), "--llm", "live", "--output", str(output)]) == 1
     assert not output.exists()
 
 
@@ -128,3 +130,24 @@ def test_state_cli_separately_enforces_nine_of_ten_state_coverage(model_inputs, 
     assert code == 1
     report = json.loads((output / "model_check.json").read_text(encoding="utf-8"))
     assert report["passed"] is True and report["state_requirements_covered"] == 8
+
+
+@pytest.mark.parametrize("section,field,value", [
+    ("transitions", "guard", "{"), ("transitions", "action", "[{"),
+    ("rules", "guard", "{"), ("rules", "action", "[{")])
+def test_generation_schema_rejects_incomplete_json_expression_strings(model_inputs, section, field, value):
+    model = copy.deepcopy(model_inputs[0])
+    model["rules"] = [{"id": "RULE-fixture", "event": "ANY", "guard": "true", "action": "[]", "req_ids": ["SRS-101"]}]
+    model[section][0][field] = value
+    with pytest.raises(ValueError):
+        StateModel.model_validate(model)
+
+
+@pytest.mark.parametrize("guard", ["true", '{"op":"==","args":[{"var":"state"},"PAD"]}'])
+def test_generation_schema_keeps_complete_json_strings(model_inputs, guard):
+    model = copy.deepcopy(model_inputs[0])
+    model["transitions"][0].update(guard=guard, action="[]")
+    model["rules"] = [{"id": "RULE-fixture", "event": "ANY", "guard": guard, "action": "[]", "req_ids": ["SRS-101"]}]
+    parsed = StateModel.model_validate(model)
+    assert parsed.transitions[0].guard == parsed.rules[0].guard == guard
+    assert parsed.transitions[0].action == parsed.rules[0].action == "[]"

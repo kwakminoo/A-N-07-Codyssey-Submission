@@ -39,14 +39,25 @@ def test_missing_artifacts_make_all_gate_results_honest(tmp_path):
 
 def test_coverage_uses_exact_srs_rows_and_real_connections(tmp_path):
     from pathlib import Path
+    from avtrace.build import FIELDS, build_matrix
 
     root = Path(__file__).resolve().parents[1]
-    result = evaluate_artifacts({"scenario_set": "dev", "root": str(root)}, root)
+    trace = tmp_path / "trace"
+    trace.mkdir()
+    with (trace / "trace_matrix.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(build_matrix(root / "outputs/spec", root / "outputs/arch"))
+    config = {key: str(root / value) for key, value in {
+        "spec": "outputs/spec", "index": "outputs/index", "arch": "outputs/arch",
+        "search": "outputs/search_dev", "queries": "data/queries_dev.jsonl"}.items()}
+    result = evaluate_artifacts({"scenario_set": "dev", **config, "trace": str(trace)}, tmp_path)
     coverage = next(row for row in result["gates"] if row["name"] == "coverage")
     assert coverage["count"] == 47 and coverage["passed"] is True
     retrieval = next(row for row in result["gates"] if row["name"] == "retrieval")
     assert retrieval["count"] == 26
     assert retrieval["passed"] is False
+    assert retrieval["blocked_reason"] == "official error_log.csv is missing"
     assert result["passed"] is False
 
 
@@ -237,3 +248,22 @@ def test_challenge_accepts_official_srs_id_column_and_preserves_original(tmp_pat
     assert all(isinstance(row["stdout"], str) and isinstance(row["stderr"], str) for row in report["commands"])
     assert source.read_bytes() == before
     assert not (tmp_path / "challenge/eval_metrics.json").exists()
+
+
+def test_model_gate_rejects_missing_states_despite_vacuous_official_pass(tmp_path):
+    from avagent.statemodel import check_model
+
+    rows = [{"id": f"SRS-{i:03}", "type": "state", "level": "srs"} for i in range(1, 11)]
+    (tmp_path / "spec").mkdir()
+    (tmp_path / "spec/requirements.jsonl").write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    model = {"initial_state": "PAD", "states": [], "transitions": [{
+        "id": "TR-001", "call_id": "development_fixture", "from": "PAD", "to": "RECOVERY", "event": "ANY",
+        "guard": "true", "action": "[]", "req_ids": [r["id"] for r in rows],
+        "evidence_chunks": ["fixture"], "safety_critical": False}]}
+    report = check_model(model, rows)
+    assert report["passed"] is True and report["state_requirements_covered"] == 10
+    write(tmp_path / "model/state_model.json", model)
+    write(tmp_path / "model/model_check.json", report)
+    result = evaluate_artifacts({"scenario_set": "dev", "spec": "spec", "model": "model"}, tmp_path)
+    assert next(row for row in result["gates"] if row["name"] == "model")["passed"] is False
+    assert "state" in result["missing_or_invalid"]["model"]

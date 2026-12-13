@@ -1,1 +1,8 @@
 artifact_id,reviewer,verdict,error_type,note,reviewed_at,content_sha256
+LC-003,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,e53c0d933cb4130fbeb5d4dc11b9ae80495f91027f1cc045b8cd6d443da94f70
+LC-005,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,0b9daab45c6ded655aa38cd4c4c0facdb46463817bf68c7665493bf4ed07caf6
+LC-007,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,155861c47f8a33d19e8584d2141e841164a86b569ccf2f7375738bc66c972ca8
+FN-004,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,eb877aa6f518b1bfe2ff4f14874b7484e7fbab342a832f334e47e3a25e3e7359
+FN-008,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,09531ed352310ee1723105bac59e542ca5a8b64040841e0ffb9f1f862baa109c
+FN-012,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,1f505f09d3cddc17e973b13908b9a2f369bdd066742c520aeea9990a41524ef1
+FN-013,kwakminoo,accept,없음,사용자가 이번 첨부에서 직접 전달한 accept. 개별 승인 이유 미작성. 기존 설계 품질 의견은 해결된 것으로 보지 않음. reviewed_at는 판정 전달 등록시각이며 최초 검토시각은 미제공.,2026-12-13T14:32:32.919130+00:00,8d4f8d4ac69a9c2fce1eea4c0e241d60c3ac312eddda9e8da7bfa7cf6243729e

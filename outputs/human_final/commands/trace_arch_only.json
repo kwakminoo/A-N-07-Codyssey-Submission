@@ -1,0 +1,7 @@
+{
+  "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/human_final/trace_arch_only",
+  "exit_code": 0,
+  "stdout": "[Pass] decision_status=approved_rules requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+  "stderr": "",
+  "source_commit": "90559adfc4dbbb8a357d0a64abce69f3ac51768d"
+}

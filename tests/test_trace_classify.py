@@ -219,3 +219,102 @@ def test_unexamined_numbers_are_preserved_by_occurrence_without_identifiers():
     unexamined = numeric_unexamined(element, interfaces)
     assert [row['values'] for row in unexamined] == [[7.0], [99.0]]
     assert 'scheduler period 99 ms' in unexamined[1]['text']
+
+
+@pytest.fixture
+def retained_state_model(tmp_path):
+    folder = tmp_path / "model"
+    folder.mkdir()
+    value = {
+        "initial_state": "PAD",
+        "states": [{"id": name, "terminal": name == "RECOVERY", "safety": name == "SAFE"}
+                   for name in ("PAD", "BOOST", "COAST", "APOGEE", "DESCENT", "RECOVERY", "SAFE")],
+        "transitions": [{"id": "TR-991", "call_id": "CALL-current-model", "from": "PAD", "to": "BOOST",
+                         "event": "IMU_DATA", "guard": "true", "action": "[]", "req_ids": ["SRS-008"],
+                         "evidence_chunks": ["srs:SRS-008"], "safety_critical": False}],
+    }
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    (folder / "generation_log.jsonl").write_text(json.dumps({
+        "call_id": "CALL-current-model", "mode": "live", "retrieved_ids": ["srs:SRS-008"]}) + "\n", encoding="utf-8")
+    return folder, value
+
+
+@pytest.mark.parametrize("field,invalid", [
+    ("guard", "{"),
+    ("action", "[{"),
+    ("guard", r'{"op":"all","args":[{"op":"==","args":[true,true]},{\\"op\\":\\"==\\",\\"args\\":[true,true]}]}'),
+])
+def test_retained_model_malformed_nested_json_is_one_current_format_event_per_call(retained_state_model, field, invalid):
+    folder, value = retained_state_model
+    value["transitions"][0][field] = invalid
+    value["transitions"].append(dict(value["transitions"][0], id="TR-992"))
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    errors = [row for row in rows if row["event_scope"] == "current" and row["error_type"] == "형식 오류"]
+    assert len(errors) == 1
+    assert errors[0]["artifact_id"] == errors[0]["call_id"] == "CALL-current-model"
+    assert errors[0]["detected_by"] == "rule"
+    evidence = json.loads(errors[0]["evidence"])
+    assert evidence["reason"] == "current_schema_error"
+    assert {tuple(error["loc"]) for error in evidence["errors"]} == {("transitions", 0, field), ("transitions", 1, field)}
+
+
+def test_retained_model_missing_required_field_is_current_format_error(retained_state_model):
+    folder, value = retained_state_model
+    del value["transitions"][0]["safety_critical"]
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    errors = [row for row in rows if row["event_scope"] == "current" and row["error_type"] == "형식 오류"]
+    assert len(errors) == 1 and errors[0]["call_id"] == "CALL-current-model"
+    assert json.loads(errors[0]["evidence"])["errors"][0]["loc"] == ["transitions", 0, "safety_critical"]
+
+
+@pytest.mark.parametrize("section", ["rules", "state_entry_actions"])
+def test_retained_model_auxiliary_expression_format_uses_actual_model_call(retained_state_model, section):
+    folder, value = retained_state_model
+    if section == "rules":
+        value["rules"] = [{"id": "RULE-1", "event": "IMU_DATA", "guard": "true", "action": "[null]", "req_ids": ["SRS-008"]}]
+    else:
+        value["state_entry_actions"] = {"BOOST": "[{]"}
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    errors = [row for row in rows if row["event_scope"] == "current" and row["error_type"] == "형식 오류"]
+    assert len(errors) == 1 and errors[0]["call_id"] == "CALL-current-model"
+    assert json.loads(errors[0]["evidence"])["errors"][0]["loc"][0] == section
+
+
+def test_retained_model_invalid_rule_collection_is_logged_without_expression_iteration_crash(retained_state_model):
+    folder, value = retained_state_model
+    value["rules"] = None
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    errors = [row for row in rows if row["event_scope"] == "current" and row["error_type"] == "형식 오류"]
+    assert len(errors) == 1 and errors[0]["call_id"] == "CALL-current-model"
+    assert json.loads(errors[0]["evidence"])["errors"][0]["loc"] == ["rules"]
+
+
+@pytest.mark.parametrize("guard", ["true", '{"op":"unsupported_runtime_operation","args":[]}'])
+def test_retained_schema_valid_model_has_no_current_format_or_citation_error(retained_state_model, guard):
+    folder, value = retained_state_model
+    value["transitions"][0]["guard"] = guard
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    assert not [row for row in rows if row["event_scope"] == "current" and row["error_type"] in {"형식 오류", "추론 오류"}]
+
+
+@pytest.mark.parametrize("field,invalid", [("req_ids", ["SRS-99999"]), ("evidence_chunks", ["srs:UNKNOWN"])])
+def test_retained_model_unknown_citation_remains_inference_not_format_error(retained_state_model, field, invalid):
+    folder, value = retained_state_model
+    value["transitions"][0][field] = invalid
+    (folder / "state_model.json").write_text(json.dumps(value), encoding="utf-8")
+    rows, _ = classify_errors(ROOT / "outputs/spec", ROOT / "outputs/search_dev", ROOT / "outputs/arch",
+                              model=folder, index=ROOT / "outputs/index", draft=True)
+    current = [row for row in rows if row["event_scope"] == "current"]
+    assert not [row for row in current if row["error_type"] == "형식 오류"]
+    errors = [row for row in current if row["error_type"] == "추론 오류"]
+    assert len(errors) == 1 and errors[0]["artifact_id"] == "TR-991"

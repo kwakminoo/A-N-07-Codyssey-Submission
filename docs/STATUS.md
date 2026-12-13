@@ -1,6 +1,6 @@
 # 상태
 
-2026-12-13 KST. FINAL MASTER에따라Phase3-B/C/D·Phase4·Phase5의독립실행기반까지구현했다. BM25 포함 전체 332개 시험·규정 7그룹이 통과했다. 개발 게이트는 1/5, 실제 격리 Replay 두 번은 원래 Live와 해시가 같다. 실제후속모델/코드/시나리오는사람판단·검토·전송승인대기다. 최신결과는 FINAL_EXECUTION_REPORT와아래FINAL MASTER절을따른다. 이전기록은당시실적으로보존하며전체미션완료를선언하지않는다.
+2026-12-14 KST. 사용자 최종판단 반영, 개발350개/규정7그룹 통과. 물리 Live/Replay 성공, 상태4회는 전체검증실패. 실제개발2/5·구조적인용48/48·미해석30수치이며 전체PARTIAL/BLOCKED다. 기존7건 accept만확정,새산출물/안전/직접시험은별도대기다. 최신FINAL_EXECUTION_REPORT와문서끝기록을따른다.
 
 ## 정상 명세 검사
 
@@ -405,8 +405,56 @@ FINAL_HUMAN_REVIEW H01~H10에충돌추천/상위·대안·위험6건/인터페�
 미해결: 충돌 채택·직접 이유, 누락 보완·시험, 위험6건, 인터페이스 처리, SRS-002 및 논리 품질, 배치·후속 NVIDIA 전송 범위, 불변식 승인, 직접 시험5건 선행commit, 실제 검토7건이다. FINAL_HUMAN_REVIEW H01~H10에 근거/추천/대안/위험/빈 확정 칸을 통합했다. 생성/모델/공식 코드/시험/시나리오/평가의 성공을 주장하지 않는다. 다음은 해당 답변을 실제 행/정책/해시에만 반영하고 의존 공식 실행을 순서대로 재개하는 것이다. 검증 증거·최종 문서를 기존 비공개 origin에 일반 commit/push하고 로컬/원격 HEAD를 대조한다.
 
 
-## 새 공개 제출 스냅샷 — 2026-12-13 최신 상태
+## 2026-12-13 새 공개 제출 저장소 저장 완료
 
-사용자가 새 공개 저장소와 제공 자료·캐시·산출물의 공개 제출 허용을 확인하여 https://github.com/kwakminoo/A-N-07-Codyssey-Submission 에 올릴 독립 스냅샷을 준비했다. 현재 코드/실제자료/캐시를 포함하고 기존 비공개 Git 이력·원본사진/사진전사본·키·개인 PC정보·eval_data는 제외한다. PUBLIC_RELEASE_APPROVAL/PUBLIC_EXPORT/SUBMISSION_MANIFEST에 범위와 공개 파일 해시를 남긴다.
+사용자가 새 공개 저장소 생성·제출 파일 업로드를 요청했고, "제공 자료와 캐시·산출물도 공개 제출 허용 확인됨"이라고 답했다. PUBLICATION/AGENTS/PUBLIC_RELEASE_APPROVAL/D31과 H10에 실제 승인 범위만 반영했다. 안전·충돌·직접시험·후속전송·실제생성물검토 승인을 추가로 만들지 않았다.
 
-공개본의 실제 재실행은 pytest332개 통과·26.87초/종료0, 실제캐시Replay2회 각 종료0·원래Live와SHA동일·SDK/키/네트워크0이다. 엄격한 공개본 규정검사는6그룹Pass/1그룹Fail이다. 원인은 과거 Phase2 pytest.xml의 개인 PC이름을 가려 원래 보존 SHA와 달라진 것이며 baseline/검사기준/원본비공개파일/제공자료/실제캐시는 변경하지 않았다. 이 차이를 숨기지 않고 outputs/public_submission/verification.json에 남겼다. 공식전체완료는 여전히 PARTIAL/BLOCKED이며 필수 누락18개·사람검토7건과 판단대기를 유지한다. 공개 승인은 안전/직접시험/후속전송·생성물검토 승인을 대신하지 않는다.
+제출 링크는 **https://github.com/kwakminoo/A-N-07-Codyssey-Submission** 이다. 공개 HEAD `4e8b5a6b7091fedc9678a4357c128f5f406fe4ee`, 신규 이력 root `74e8a347dcc1d4b925bc96da664b0c7dad3b22cb`, 파일284개/실제캐시4개를 확인했다. 원래 비공개 commit 객체는 복사하지 않았다. 공개 API private=false, 기존 origin private=true와 로컬/원격 main 일치를 확인했다. 기존 origin 공개전환/force push/이력삭제는 없다.
+
+제공28개와 검사 재현용 보관 사본28개는 SHA 동일이다. 공개파일의 실제키값·credential패턴·개인계정경로/PC이름·금지파일 검사0건, 각 파일은 SUBMISSION_MANIFEST와 일치한다. 원본사진·사진전사본·키·eval_data·가상환경·기존Git이력은 공개하지 않았다.
+
+공개본에서 실제 pytest332개 통과/26.87초/종료0, 실제 캐시 Replay2회 각각 종료0/SDK·키·네트워크0/원래Live와SHA동일을 재확인했다. 공개본 규정검사는6그룹Pass/1Fail·종료1이다. 개인PC이름을 가린 과거 Phase2 pytest.xml이 원래 보존 SHA와 달라져 엄격한 검사가 이를 그대로 실패로 보고한다. 규칙·baseline·원래비공개22개 파일은 바꾸지 않았다. 원래 비공개 작업폴더의 규정검사는 다시7그룹Pass/종료0이다. 공개 변환 전/후 SHA와 차이는 PUBLIC_EXPORT, 공개 명령의 JUnit/Replay/검사는 outputs/public_submission에 보존했다.
+
+초기 검증 Python 상대경로 오류는 실행 전 경로를 고쳐 재실행했다. 검증3파일이 기존 public_submission ignore 패턴에 걸려 첫 업로드에서 빠진 것을 확인해 해당 출력 경로만 명시적으로 포함하고 추가 commit/push했다. 최종284파일과 manifest 대조에서 누락0을 확인했다. 이 과정으로 테스트나 공식 기준을 완화하지 않았다.
+
+공식전체는 여전히 PARTIAL/BLOCKED, 필수산출물18개 누락/사람검토7건 대기다. 모든 현재 존재 제출자료를 저장했으며 없는 모델/코드/시험/시나리오를 만들어 채우지 않았다. 다음은 H01~H09의 미확정 판단/실제검토 확보와 의존 공식 실행이다. 공개 저장 자체를 과제 합격 또는 사람 검토 통과로 선언하지 않는다. 실제 저장 영수증은 outputs/public_release/publication_receipt.json이다.
+
+
+## FINAL HUMAN DECISION — 승인 반영 체크포인트
+
+이번 사용자 첨부에 따라 H01 SRS005=3/008=30/030=6.8 및 PR, H02 SYS013 저장 후 재시작 비교 방법, H06 design/statemodel 교육용 생성·NVIDIA 전송, H09 원래7건 accept를 반영했다. reviewer=kwakminoo는 인증된 프로젝트 계정이며 법적 실명 확인을 주장하지 않는다. 7개 기존 content_sha256/call_id/operator를 이전 검토문서와 대조해 모두 일치했다. 현재 avreview.status는 required7/reviewed7/pending0/invalid0, 종료0이다. 새 모델/메시지 승인이나 정책/안전 승인으로 확대하지 않는다.
+
+공식 trace build/check/classify는 각각 종료0, 48개중47연결·충돌3/미정제상위4/불일치3이다. error_log.csv 생성, 수치상태checked/미해석0, 현재 검색4·요구누락1/현재추론0, 과거 추론44·형식1이다. 제외는 SRS044.fix2/SRS009.accel_z25/SRS029.voltage_v6.6 변수만이다. 이전 trace/review/REPORT를 outputs/human_final/pre_decision_baseline에 보존했고 실제 명령은 trace_execution.json에 있다.
+
+전역 generation_policy가 실제 승인됨에 따라 그 pending 상태를 가정한 부정시험2개가 RED로 실패했다. 임시 미승인 policy를 각 시험 입력으로 명시해 동일한 '허가 전 generate/출력 생성 금지' 검증을 유지했다. 집중72개가5.28초에통과했고 문서 담당의 관련47개도1.65초에통과했다. 삭제/skip/xfail/기준완화는 없다. 다음은 별도 실제캐시/출력의 design/statemodel Live·Replay/검증이다. 안전 심각도·속성·직접시험 세부값은 미확정이며 새 모델/메시지는 실제 생성 후 검토 대상으로 남긴다.
+
+
+### 실제 물리 생성·Replay와 첫 상태 모델 실패
+
+design첫Live는consumer-node위반종료1/거부보존, 원본wire관계표를명시한두번째Live는nodes7/modules7/messages10·종료0이다. 출력은outputs/design, 첫캐시llm_cache_design/두번째llm_cache_design_corrected이며원래자료/생성JSON/규칙을손으로바꾸지않았다. Replay2회는outputs/design_replay_1/2에원래Live와두파일SHA동일·SDK/키/네트워크0·각종료0이다. commands/design_live*.json와design_replay.json에실제기록이있다.
+
+첫statemodelLive는schema성공이나인용9개거부, 남은11전이의불완전guard/action, state7/10·도달불가2·deadend3·중복조건2그룹으로종료1이다. cache/출력/진단은llm_cache_model/outputs/model과human_final/model_first_failed에보존했다. completeescapedJSON문자열예시와원본state목록을명시한outputs/model_corrected·llm_cache_model_corrected의새Live는실행중이다. 성공을미리보고하지않는다.
+
+전체중간회귀331passed/1failed·32.87초는평가시험이공식error_log부재를전역가정했기때문이다. 독립임시trace와불변원본arch/spec으로같은누락로그차단검증을유지하고정확한blocked_reason도검증하게보강했다. 평가기17시험3.33초통과, 이전실패JUnit은pytest_pre_generation.xml에보존했다. 검증기준/시험삭제·skip/xfail은없다. 전체회귀를다시실행중이다. 공식중간개발평가는2/5·종료1이며모델/시나리오/시험은미완료다.
+
+전체 체크포인트 재실행은 **332 passed in 29.27s**, 종료0이다. 앞선1failed는독립fixture수정후해소됐고실패JUnit을유지했다. 신규생성상태모델은여전히후속Live대기이며그결과를개발시험통과로대체하지않는다.
+
+
+### 상태 모델의 반복 형식 실패와 스키마 경계 수정
+
+두번째모델도불완전 guard/action에의해실패했다. schema허용된nonemptyText가"{"/"[{"를받는문제를추가4개RED시험으로재현했다(정상2개Pass). Transition/Rule와entry-action문자열에닫는괄호/JSONboolean형식pattern·설명·예시를추가했다. 필수JSON키/표현타입/공식passed식/인용거부규칙은유지했다. 이pattern은JSON/DSL의완전한의미증명이아니므로기존parse검사와별도runtime검사를계속적용한다. 관련80개시험은4.40초/종료0이다.
+
+실제모델network시도는앞서2회완료됐으므로다음요청은max_retries=1의동일모델/params임시config로최초+재시도합계를최대4회(초기+3재시도)로제한한다. 새캐시llm_cache_model_validated/새출력outputs/model_validated로실행한다. 이전두응답/캐시/진단은수정하지않는다. cache요청해시는재시도설정에의존하지않으므로같은prompt/schema/params의표준configReplay가능성을성공후실제검증한다.
+
+
+## 2026-12-14 최종 실행의 기술 차단과 검증 보완
+
+상태모델4회실제Live후전체검증통과본을얻지못해추가요청은하지않는다. 마지막판은표현식문법은정상이나states=[]로필수7상태가없다. 공식4조건의model_check.passed=true/state10of10은보존하되invalid_state_set7/invalid_transition_states20와runtime실패로사용불가다. 첫출력은확인한outputs경계내outputs/model_initial_failed로이동해덮어쓰지않고4판전부보존했다. 기본cache에도마지막원본바이트를두어공식실패Replay2회각종료1/SHA동일/SDK·키·net0을재현했다. 성공한모델Replay가아니다.
+
+기존classify가Architecture만schema재검사하고현재StateModel형식오류를누락하는문제를6RED로재현했다. 양쪽schema와기존JSON문자열parse를같은실제call_id/current형식오류로그룹화하고11개부정/정상/인용분리시험을추가했다. 관련126개3.39초통과,실제3차혼합escape형식오류1검출도확인했다. 공식passed식·인용·캐시는유지했다.
+
+평가기의states=[]가공식passed/10of10만으로model게이트를통과하는문제를1RED로재현했다. 기존req7의필수state집합/terminal/safety/참조/표현식flags를입력경계에서확인하도록보완했다. 공식passed수식·9of10·게이트명/기준값은바꾸지않았다. 관련78개3.22초통과,독립38개3.13초검증/정상9of10positive유지다. 테스트삭제/완화/skip/xfail은없다. 최종전체회귀결과는실제JUnit과verification에기록한다.
+
+최종전체회귀는 **350 passed in 20.03s**, 종료0이다. 원래332개와신규18개(문자열경계6/현재모델형식11/빈상태평가1)를포함한다. 원래실패시험과판정기준을유지하며skip/xfail/실패0이다. 코드수정후평가기/분류기종료검증을기록하고최종개발평가·challenge를다시실행한다.
+
+최종실제숫자·사용자확정·6회API/208861토큰·개발2/5·미해석30개·state4실패와각진입점nonzero는outputs/human_final/execution_summary.json에확정기록했다. 제출후보/공개스냅샷을검사하고비공개origin에최종commit/push한다.

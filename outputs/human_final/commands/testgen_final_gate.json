@@ -1,0 +1,7 @@
+{
+  "command": "python -m avmbd.testgen --model outputs/model --codegen generated --spec outputs/spec --output generated_tests",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] testgen: ValueError: human test design approval is pending\n",
+  "source_commit": "fbd72dccd2e5f259cb24daf80c810135e945e384"
+}

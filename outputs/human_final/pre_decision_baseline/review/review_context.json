@@ -1,0 +1,26 @@
+{
+  "paths": {
+    "arch": "outputs/arch",
+    "design": null,
+    "model": null,
+    "requirements": "outputs/spec/requirements.jsonl",
+    "index": "outputs/index/chunks.jsonl"
+  },
+  "policy": {
+    "status": "pending",
+    "approved_by": null,
+    "safety_decisions_approved": false,
+    "message_review": "all",
+    "require_all_artifacts": false,
+    "scope_note": "AI recommendation for all message interfaces; official safety rules always apply, additional scope awaits human approval."
+  },
+  "source_hashes": {
+    "outputs/spec/requirements.jsonl": "82c81e0e29e70c19b1c262e80e2578a3c64f47d7c9bb85de727c60d39a42ae9f",
+    "outputs/index/chunks.jsonl": "c12aa1bcb1e64cb5440892c7dbd9ce5ef0aad1de78edcce1dac87a4255e18d5e",
+    "outputs/spec/parse_report.json": "f6f8537a313beb26540d437862d248ec9b3e9f3a52c969692ce3b067814a281f",
+    "spec_pkg/interfaces.yaml": "473dd884f0fd8c7a66cf1c78f2f7b5cef41b4ca190f43b6197c4329494b45307",
+    "spec_pkg/hardware.yaml": "4d587df7a09a6027a47e8c995273b7de903f9d9dcc37101d7ee4b5fe2d22f9d5",
+    "outputs/arch/architecture.json": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7",
+    "outputs/arch/generation_log.jsonl": "1bf1b2e117f2076df98dd61c8a919b22cc3f736e0f3c632f0b0c85f644af8126"
+  }
+}

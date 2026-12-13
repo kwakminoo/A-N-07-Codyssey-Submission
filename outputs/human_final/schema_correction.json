@@ -1,0 +1,21 @@
+{
+  "observed_failed_prefixes": [
+    "{",
+    "[{"
+  ],
+  "red": {
+    "failed": 4,
+    "passed": 2,
+    "test": "tests/test_statemodel.py -k generation_schema"
+  },
+  "green_focused": {
+    "passed": 80,
+    "seconds": 4.4
+  },
+  "fix": "Minimum complete-string shape patterns/descriptions/examples; existing JSON parse and runtime semantic checks retained",
+  "official_model_pass_formula_changed": false,
+  "citation_rules_changed": false,
+  "previous_network_attempts": 2,
+  "remaining_max_network_attempts": 2,
+  "unchanged_model_params": true
+}

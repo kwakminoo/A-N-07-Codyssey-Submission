@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "BARO",
+      "kind": "sensor"
+    },
+    {
+      "id": "BATT",
+      "kind": "sensor"
+    },
+    {
+      "id": "GNSS",
+      "kind": "sensor"
+    },
+    {
+      "id": "IMU",
+      "kind": "sensor"
+    },
+    {
+      "id": "OBC",
+      "kind": "processor"
+    },
+    {
+      "id": "PYRO",
+      "kind": "actuator"
+    },
+    {
+      "id": "RADIO",
+      "kind": "radio"
+    }
+  ],
+  "modules": [
+    {
+      "id": "MOD-BARO",
+      "node_id": "BARO",
+      "component_ids": []
+    },
+    {
+      "id": "MOD-BATT",
+      "node_id": "BATT",
+      "component_ids": []
+    },
+    {
+      "id": "MOD-GNSS",
+      "node_id": "GNSS",
+      "component_ids": []
+    },
+    {
+      "id": "MOD-IMU",
+      "node_id": "IMU",
+      "component_ids": []
+    },
+    {
+      "id": "MOD-OBC",
+      "node_id": "OBC",
+      "component_ids": [
+        "LC-001",
+        "LC-002",
+        "LC-003",
+        "LC-004",
+        "LC-005",
+        "LC-006",
+        "LC-007",
+        "LC-008",
+        "LC-009"
+      ]
+    },
+    {
+      "id": "MOD-PYRO",
+      "node_id": "PYRO",
+      "component_ids": []
+    },
+    {
+      "id": "MOD-RADIO",
+      "node_id": "RADIO",
+      "component_ids": []
+    }
+  ]
+}

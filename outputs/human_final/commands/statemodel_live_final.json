@@ -1,0 +1,7 @@
+{
+  "command": "python -m avagent.statemodel --config .local/human_final/agent_model_final_budget.yaml --arch outputs/arch --spec outputs/spec --llm live --cache-dir llm_cache_model_final --output outputs/model_final",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "[Fail] statemodel: state model checks failed; diagnostic outputs preserved\n",
+  "source_commit": "90559adfc4dbbb8a357d0a64abce69f3ac51768d"
+}

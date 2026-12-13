@@ -1,0 +1,7 @@
+{
+  "command": "python -m avreview.queue --arch outputs/arch --design outputs/design --policy configs/review_policy.yaml --output outputs/review",
+  "exit_code": 0,
+  "stdout": "[Pass] required=7 reviewed=7 pending=0 invalid=0\n",
+  "stderr": "",
+  "source_commit": "35ec4522c9c72c2525e555c1a5d5eee7d94bb300"
+}

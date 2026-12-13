@@ -1,0 +1,26 @@
+[
+  {
+    "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace",
+    "exit_code": 0,
+    "stdout": "[Pass] requirements=48 linked=47\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace",
+    "exit_code": 0,
+    "stdout": "[Pass] decision_status=approved_rules requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace",
+    "exit_code": 0,
+    "stdout": "[Pass] decision_status=approved_rules events=50 numeric_check_status=checked\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m avreview.status --output outputs/review",
+    "exit_code": 0,
+    "stdout": "[Pass] required=7 reviewed=7 pending= invalid=\n",
+    "stderr": ""
+  }
+]

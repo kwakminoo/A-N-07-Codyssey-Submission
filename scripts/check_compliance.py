@@ -210,7 +210,7 @@ def main():
             failed = True
         else:
             print(f"[Pass] {name}")
-    print("[Deferred] Human conflict/safety decisions, exact-hash reviews and dependent official generation/scenario/evaluation runs")
+    print("[Deferred] Human safety/invariant/direct-test/review-policy decisions, new artifact reviews and dependent code/scenario/evaluation runs")
     print("[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent")
     return int(failed)
 

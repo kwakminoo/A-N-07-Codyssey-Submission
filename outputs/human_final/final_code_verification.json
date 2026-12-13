@@ -1,0 +1,24 @@
+{
+  "pytest": {
+    "command": "python -m pytest -q --junitxml=outputs/human_final/pytest_final.xml",
+    "exit_code": 0,
+    "stdout_excerpt": "350 passed in 20.03s",
+    "passed": 350,
+    "failures": 0,
+    "skipped": 0
+  },
+  "added_tests": {
+    "complete_expression_strings": 6,
+    "retained_state_model_format": 11,
+    "mandatory_state_input_gate": 1
+  },
+  "official_pass_formula_and_thresholds_changed": false,
+  "independent_review": {
+    "state_schema_and_codegen_passed": 38,
+    "state_schema_seconds": 3.69,
+    "evaluator_and_state_passed": 38,
+    "evaluator_seconds": 3.13,
+    "material_findings": 0
+  },
+  "generated_flight_code_present": false
+}

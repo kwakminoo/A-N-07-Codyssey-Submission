@@ -1,105 +1,151 @@
 {
-  "source_commit": "7e69a5be26868c6900a0086522e53203150d492f",
-  "repository": "https://github.com/kwakminoo/A-N-07-Codyssey-Submission",
-  "history_policy": "Fresh Git history; no existing repository objects copied.",
+  "source_snapshot_commit": "7cdb224d164ff1037034a1345227299ce3911c57",
+  "source_code_commit_before_private_eval": "fbd72dc",
   "redactions": [
     {
       "path": "outputs/challenge/peer_challenge_run.json",
       "original_sha256": "6c1fc46150886cdba8d0e828d42cc960d0eb170c6e2b261c31f64572116fe300",
       "public_sha256": "4b0204c8565716d888d76e159b93085398d2421cae8a3c62a0da4113d5253541",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/challenge_human_final_retry/peer_challenge_run.json",
+      "original_sha256": "6ae67aaba83c9ccbea9a95742a29712505f4df89cb99fb162e408394768a50fa",
+      "public_sha256": "b560db1f5d822df20de269f4228c897be59e476a044253c885fa9c19e7f25c7e",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/dev/eval_metrics.json",
-      "original_sha256": "3fea11ad0546523ce15bc22cf935a36d3e0e77615702f9f63ff6534b9c045ab7",
-      "public_sha256": "4ab9f286764e0f7730efc5f71ff4c101330c4ddad80353c0ab87c6214be3403a",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "original_sha256": "4b4bb5a4979f78097cdb36c2ac36b301c2c685917e9877288aa52f52ad4fe9cb",
+      "public_sha256": "b79d352ffbf8055889e6da6e2564a4c6194dc0e1e9d64e2ff9cba68165c42e4e",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/dev_human_initial/eval_metrics.json",
+      "original_sha256": "59e5314cfdaa78a4b6154a060209b0f8eacf2fde4cea90883d283dd958957d60",
+      "public_sha256": "c13ba811a305b9b24ce648479e1bb3274ac62f2e0b4e751cc1c9119c781cec90",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/final_master/cli_checks.json",
       "original_sha256": "5c843d03c740e930642b618bd737d72355d0c7367f96ff29a43f01b045dcb872",
       "public_sha256": "6d6332677eba0ef3e04506fae3cd8b637db8c6a99ce07082d4948d16f43ff855",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/final_master/pytest_checkpoint.xml",
       "original_sha256": "819424d0b0870921f5c67d8ba61ff920c913ed04345df561eec801e353d86aa7",
       "public_sha256": "a3901386281d559878e5c591ea8d4e42e4f57c83ce7db16613e6044e057a0659",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/final_master/pytest_final.xml",
       "original_sha256": "7b173b130ef86f9948b3e7c4187646598de95294786ccacadf4a36f1dc24bd31",
       "public_sha256": "3cfca383c02d775f22ed3bc03261906f7df945dea8e9e987f7e4c086c6283805",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/final_master/pytest_foundation.xml",
       "original_sha256": "4624ed7252367d7de2c8460125ceebddce3714d6fc48ddc283c58245a25c6e1c",
       "public_sha256": "05b8787ebd387a1438225b40fd9728fca37768f27834db3eacd1289b0f6b64d0",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pre_decision_baseline/dev/eval_metrics.json",
+      "original_sha256": "3fea11ad0546523ce15bc22cf935a36d3e0e77615702f9f63ff6534b9c045ab7",
+      "public_sha256": "4ab9f286764e0f7730efc5f71ff4c101330c4ddad80353c0ab87c6214be3403a",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pytest_checkpoint.xml",
+      "original_sha256": "b2b88eeb711faff2b6c1550c495ac6fc46c2d926fe849c029a990b72099a5f9f",
+      "public_sha256": "3622295250729c47d35f655d54ecf2c31a4f5ca5ff65e44067850e857b5f6550",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pytest_classifier_checkpoint.xml",
+      "original_sha256": "8b59111cfe2dda43360a8f4cf45ced05ac27c816a91bc7395ba42f3a7ece78df",
+      "public_sha256": "31345f6b23b26df793201fbb5214149a3f43c350ab8609df93ffb86b4044c1c9",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pytest_final.xml",
+      "original_sha256": "256e0d057219ce1cd25d242c7d09a79f37bec0c42916f518de41a85dca9d2de7",
+      "public_sha256": "6b9f32c37f2e544e1afd159580b01b06f5d4a7d3dc8b5baf610473fc2c74f1cc",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pytest_pre_generation.xml",
+      "original_sha256": "e65b0e9d0de77c918390cf9793d411d1bffcaf5ed77d214865d04cd98954e04c",
+      "public_sha256": "268ea2f60ed525bce2fba9cbfd89e831dbd9a1bdb9336608b18102b359b2dd4b",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/human_final/pytest_schema_checkpoint.xml",
+      "original_sha256": "5f6bf6d536f704d0deb74b401fb36ace1a4518cb9c540e0a6bb0037fb44e864f",
+      "public_sha256": "2e41d14dfe4c0ef2234b36a240d76063011e2649b77afe4bcf633b930efe6bb7",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/mock_eval/eval_metrics.json",
       "original_sha256": "1d66f52e2569096765de8b1878665a97e497d78697faf47404eedca55982c525",
       "public_sha256": "b74f85dc28e7a0fdb2b5122e96a2791223ad7bcee6d18469e661d27e8cc46c60",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
+    },
+    {
+      "path": "outputs/mock_eval_human_final/eval_metrics.json",
+      "original_sha256": "b2d76cfb868da6ef5951ad8eb252005d7d38565184f0410d77c0b665ca8f1a72",
+      "public_sha256": "083263d3255d314aada325e0a95f3517f6b1b9bf145929cbd19a00c185d206ed",
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase2_final/pytest.xml",
       "original_sha256": "8c9a492771c81e1147a640c4bf87b4b89d2aace98745ada40c9bdd599b763feb",
       "public_sha256": "4994d8ce73999ba4d06d6a834bf8a19fbc9ab3a2fe811cb264abb86de3c50144",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase2_nvidia/pytest.xml",
       "original_sha256": "0c5377a78eac23844d3e2f48ea76a6f3fa9a851b4bdcb61251ca6b5dd998a055",
       "public_sha256": "27d257297b6a8188eafbe8c1d97078d3a4b4ce9b74f64be0e1da9414dd85ced4",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase3a/baseline_pytest.xml",
       "original_sha256": "d478e3eab7adbb3b4346ce0a4ffaa406ca261e1ceee6691bafda72486bc1f5ea",
       "public_sha256": "7c359ea584d6a0dc75d0bdbd5694b53ec9bf8f2ce38820fe33500faf9bcdc01e",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase3a/pytest.xml",
       "original_sha256": "85ce1957d4679c3403affe77797cb29691695a84e5f9314afcd05be2cdd1dc3c",
       "public_sha256": "3c4f72ceee4c8b8879bdd3d60a50984ce15420a942ba778c57b985d91443384e",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase3a_final/baseline_pytest.xml",
       "original_sha256": "45ff370262f196fa2dd75bbb59a53d3b16c3e30600d4d8821cf071283da830b9",
       "public_sha256": "264395584b93dae1788608a69fa3378cbbcbec79f524931182f16fd526e3fca3",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/phase3a_final/pytest.xml",
       "original_sha256": "2abb50664e1bfbdb0b7428db9820bce6458559aeb47dac6ca3278c9f337e33bf",
       "public_sha256": "eaea5a6c5601f4acbfd2076c5a754b7a96e6dbbf246ce2e18700b65eccd6430a",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     },
     {
       "path": "outputs/verification/pytest.xml",
       "original_sha256": "f9de2ddb45b0009c77ac6c56dfa38041ef13bcb06daa81841bcd218209a86cc0",
       "public_sha256": "2eb598b94975d70df9471cf3e7191206259e4f3f49bcd1525d2373da1009b9a2",
-      "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
-    },
-    {
-      "path": "outputs/public_submission/pytest.xml",
-      "original_sha256": "326fed3cd0c7289eb7b8fd9cb454d47ba87923b52c0778469228515744a5d149",
-      "public_sha256": "fef573756d333fc001a6db32612477a45d5bd1f908ab1ffcdabcbef8db8230b9",
-      "reason": "personal test runner machine identifier redacted; results unchanged"
+      "reason": "Personal local path/machine metadata only; outcomes unchanged"
     }
   ],
-  "provided_archive_files": 28,
+  "actual_cache_files": 12,
   "cache_bytes_changed": false,
-  "private_source_files_changed_by_redaction": false,
-  "historical_protected_artifacts_redacted": [
-    "outputs/phase2_final/pytest.xml"
-  ],
-  "compliance_limit": "The unchanged strict Phase2 preservation check intentionally reports a mismatch for the privacy-redacted historical pytest.xml. Original private bytes and original baseline remain unchanged; no validation rule was relaxed.",
-  "mission_photo_transcript_included": false
+  "provided_sha256_passed": 28,
+  "archive_sha256_passed": 28,
+  "mission_completion": "PARTIAL/BLOCKED",
+  "strict_preservation_difference": "Historical Phase2 pytest.xml machine identifier was redacted; original private bytes/baseline and all validation rules are unchanged.",
+  "existing_private_commit_objects_copied": false
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "transitions",
+    "id": "TR-001",
+    "field": "guard",
+    "error": "guard/action must contain JSON, not executable code"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-001",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-002",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-004",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-008",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-009",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-012",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "transitions",
+    "id": "TR-020",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "rules",
+    "id": "R-001",
+    "field": "action",
+    "error": "unknown model action"
+  },
+  {
+    "kind": "rules",
+    "id": "R-002",
+    "field": "action",
+    "error": "unknown model action"
+  }
+]

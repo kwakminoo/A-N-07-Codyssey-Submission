@@ -1,0 +1,7 @@
+{
+  "command": "python -m aveval.evaluate --config configs/dev.yaml --output outputs/dev_human_initial",
+  "exit_code": 1,
+  "stdout": "[Fail] gates=2/5 kind=development\n",
+  "stderr": "",
+  "source_commit": "ead98a86e636b249a42b47f78427ab58d43807b6"
+}
