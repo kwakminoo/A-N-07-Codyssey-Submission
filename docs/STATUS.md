@@ -403,3 +403,10 @@ FINAL_HUMAN_REVIEW H01~H10에충돌추천/상위·대안·위험6건/인터페�
 최종 JUnit/명령·무결성 기록은 outputs/final_master/pytest_final.xml 및 verification_final.json, Phase5는 phase5_execution.json, 격리 실행은 isolated_replay.json이다. README/REPORT/REQUIREMENTS/ROADMAP/DECISIONS/REVIEW_PROCEDURE/FINAL_EXECUTION_REPORT를 최신 상태와 맞췄다.
 
 미해결: 충돌 채택·직접 이유, 누락 보완·시험, 위험6건, 인터페이스 처리, SRS-002 및 논리 품질, 배치·후속 NVIDIA 전송 범위, 불변식 승인, 직접 시험5건 선행commit, 실제 검토7건이다. FINAL_HUMAN_REVIEW H01~H10에 근거/추천/대안/위험/빈 확정 칸을 통합했다. 생성/모델/공식 코드/시험/시나리오/평가의 성공을 주장하지 않는다. 다음은 해당 답변을 실제 행/정책/해시에만 반영하고 의존 공식 실행을 순서대로 재개하는 것이다. 검증 증거·최종 문서를 기존 비공개 origin에 일반 commit/push하고 로컬/원격 HEAD를 대조한다.
+
+
+## 새 공개 제출 스냅샷 — 2026-12-13 최신 상태
+
+사용자가 새 공개 저장소와 제공 자료·캐시·산출물의 공개 제출 허용을 확인하여 https://github.com/kwakminoo/A-N-07-Codyssey-Submission 에 올릴 독립 스냅샷을 준비했다. 현재 코드/실제자료/캐시를 포함하고 기존 비공개 Git 이력·원본사진/사진전사본·키·개인 PC정보·eval_data는 제외한다. PUBLIC_RELEASE_APPROVAL/PUBLIC_EXPORT/SUBMISSION_MANIFEST에 범위와 공개 파일 해시를 남긴다.
+
+공개본의 실제 재실행은 pytest332개 통과·26.87초/종료0, 실제캐시Replay2회 각 종료0·원래Live와SHA동일·SDK/키/네트워크0이다. 엄격한 공개본 규정검사는6그룹Pass/1그룹Fail이다. 원인은 과거 Phase2 pytest.xml의 개인 PC이름을 가려 원래 보존 SHA와 달라진 것이며 baseline/검사기준/원본비공개파일/제공자료/실제캐시는 변경하지 않았다. 이 차이를 숨기지 않고 outputs/public_submission/verification.json에 남겼다. 공식전체완료는 여전히 PARTIAL/BLOCKED이며 필수 누락18개·사람검토7건과 판단대기를 유지한다. 공개 승인은 안전/직접시험/후속전송·생성물검토 승인을 대신하지 않는다.

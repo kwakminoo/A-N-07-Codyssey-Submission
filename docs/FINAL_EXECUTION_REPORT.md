@@ -103,3 +103,10 @@ SUBMISSION_MANIFEST는 파일 SHA, SUBMISSION_STATUS는 존재/누락, PUBLICATI
 보너스 1 BM25 기술 비교는 COMPLETE다. 동일 91청크/개발30질의에서 26/30·Recall 0.8666666666666667로 TF-IDF와 같다. 한국어 6/10·한영혼합 20/20, 실패 Q-DEV-27~30 유지, 두 결과/지표 바이트 동일이다. 개선 0이며 정답 튜닝은 없다. 보너스 2·3·5·6은 NOT_STARTED, 외부 시뮬레이터인 보너스 4는 요청 범위에서 제외했다.
 
 다음 공식 실행은 H01 채택/직접 이유, H03 위험/심각도, H06 배치/정확한 전송 범위, H07 안전 속성, H08 직접 시험, H09 실제 절차/생성물 해시 검토를 확보한 순서로 진행한다. 실제 장비·DAL·인증·도구 자격 인정·교육용 수치의 안전성을 입증한 작업이 아니다. 재배포/공개 권한 확인 전 후보를 외부 게시하지 않는다.
+
+
+## 새 공개 제출 스냅샷 — 2026-12-13 최신 상태
+
+사용자가 새 공개 저장소와 제공 자료·캐시·산출물의 공개 제출 허용을 확인하여 https://github.com/kwakminoo/A-N-07-Codyssey-Submission 에 올릴 독립 스냅샷을 준비했다. 현재 코드/실제자료/캐시를 포함하고 기존 비공개 Git 이력·원본사진/사진전사본·키·개인 PC정보·eval_data는 제외한다. PUBLIC_RELEASE_APPROVAL/PUBLIC_EXPORT/SUBMISSION_MANIFEST에 범위와 공개 파일 해시를 남긴다.
+
+공개본의 실제 재실행은 pytest332개 통과·26.87초/종료0, 실제캐시Replay2회 각 종료0·원래Live와SHA동일·SDK/키/네트워크0이다. 엄격한 공개본 규정검사는6그룹Pass/1그룹Fail이다. 원인은 과거 Phase2 pytest.xml의 개인 PC이름을 가려 원래 보존 SHA와 달라진 것이며 baseline/검사기준/원본비공개파일/제공자료/실제캐시는 변경하지 않았다. 이 차이를 숨기지 않고 outputs/public_submission/verification.json에 남겼다. 공식전체완료는 여전히 PARTIAL/BLOCKED이며 필수 누락18개·사람검토7건과 판단대기를 유지한다. 공개 승인은 안전/직접시험/후속전송·생성물검토 승인을 대신하지 않는다.

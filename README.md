@@ -7,7 +7,7 @@
 - [최종 실행 보고서](docs/FINAL_EXECUTION_REPORT.md): 요구사항 1~12별 상태, 오류·API·시험·한계.
 - [통합 사람 검토 자료](docs/FINAL_HUMAN_REVIEW.md): 미완료 판단, 추천안·근거·정확한 검토 해시.
 - [과제 보고서](docs/REPORT.md), [검토 절차](docs/REVIEW_PROCEDURE.md), [출력 규격](출력_규격.md).
-- [최종 개발 JUnit](outputs/final_master/pytest_final.xml): 332 passed / 실패·skip·xfail 0.
+- [공개본 재실행 JUnit](outputs/public_submission/pytest.xml): 332 passed in 26.87s / 실패·skip·xfail 0.
 - [규정·무결성 증거](outputs/final_master/verification_final.json): 7그룹 Pass; 제공28개/Phase2 22개/Phase3-A 7개 SHA 보존.
 - [개발 평가](outputs/dev/eval_metrics.json): 공식 게이트 1/5 통과. coverage47/48만 Pass; retrieval26/30이지만 최종 error_log 부재로 Fail. 모델·시나리오·시험 미생성.
 - [실제 격리 Replay](outputs/final_master/final_candidate_replay.json): 두 번 모두 원래 Live와 SHA 동일, SDK·키·네트워크 0회.
@@ -45,3 +45,5 @@ Linux/macOS는 `source .venv/bin/activate`를 사용한다. Replay에는 API 키
 ### 공개 내보내기 무결성의 구분
 
 원래 개발 환경의 규정 검사는 7그룹 Pass다. 공개본에서는 과거 outputs/phase2_final/pytest.xml의 개인 PC 이름만 가렸으므로 그 파일의 SHA는 원래 비공개 보존 기준과 다르다. 엄격한 기존 check_compliance의 해당 보존 그룹은 이 차이를 Fail로 보고한다. 검사 기준·원래 baseline·제공 자료·실제 캐시는 바꾸지 않았다. 공개본 파일 SHA와 변환 전/후 관계는 PUBLIC_EXPORT/SUBMISSION_MANIFEST에 기록하며, 이 공개 내보내기 차이를 비행/모델 성능 실패나 가짜 시험 성공으로 바꾸어 쓰지 않는다.
+
+공개본 실제 재검증은 [verification.json](outputs/public_submission/verification.json)에 있다. pytest332개 통과, 실제 Replay2회 종료0/원래Live해시동일을 확인했다. 공개 규정 검사는 6그룹 Pass/역사 XML의 개인정보 가림으로 보존그룹1 Fail이며 기준을 완화하지 않았다. [공개본 Replay 증거](outputs/public_submission/replay_check.json)를 포함한다.

@@ -86,6 +86,12 @@
       "original_sha256": "f9de2ddb45b0009c77ac6c56dfa38041ef13bcb06daa81841bcd218209a86cc0",
       "public_sha256": "2eb598b94975d70df9471cf3e7191206259e4f3f49bcd1525d2373da1009b9a2",
       "reason": "personal local path or machine identifier redacted; test outcomes and result values unchanged"
+    },
+    {
+      "path": "outputs/public_submission/pytest.xml",
+      "original_sha256": "326fed3cd0c7289eb7b8fd9cb454d47ba87923b52c0778469228515744a5d149",
+      "public_sha256": "fef573756d333fc001a6db32612477a45d5bd1f908ab1ffcdabcbef8db8230b9",
+      "reason": "personal test runner machine identifier redacted; results unchanged"
     }
   ],
   "provided_archive_files": 28,
