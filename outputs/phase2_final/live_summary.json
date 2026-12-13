@@ -1,0 +1,58 @@
+{
+  "successful_official_live_runs": [
+    {
+      "directory": "outputs/arch",
+      "counts": {
+        "functions": 19,
+        "components": 9,
+        "links": 31
+      },
+      "generating_call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "prompt_sha256": "31a27a03c03a2649e6a748b4b5a01ba110b7a15ab85286ffa0aacb6370299979",
+      "response_sha256": "1918344a2aba5aef52ebb2472ad8051bde45b4dfbb064d09eecd3d484ed4d361",
+      "retrieved_chunks": 87,
+      "usage": {
+        "completion_tokens": 25847,
+        "prompt_tokens": 8994,
+        "total_tokens": 34841
+      },
+      "architecture_sha256": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7"
+    },
+    {
+      "directory": "outputs/arch_run2",
+      "counts": {
+        "functions": 10,
+        "components": 6,
+        "links": 16
+      },
+      "generating_call_id": "CALL-c9626b91b1d647f984c3046c9c6326c9",
+      "prompt_sha256": "31a27a03c03a2649e6a748b4b5a01ba110b7a15ab85286ffa0aacb6370299979",
+      "response_sha256": "a8bdd6848540d8176cdb614e0237bf0ddf607b773f87ede38bc2985ba78d0b36",
+      "retrieved_chunks": 87,
+      "usage": {
+        "completion_tokens": 17816,
+        "prompt_tokens": 8994,
+        "total_tokens": 26810
+      },
+      "architecture_sha256": "df4f78d4c1ce7e94401fa36fe5d8331e65c5a2e45c5fb8154ba3d3cb8f6df82c"
+    }
+  ],
+  "recorded_live_outcomes": 6,
+  "diagnostic_retry_interrupted": 1,
+  "request_attempt_accounting": "6 outcome records plus1 interrupted retry whose original call ID and token usage could not be recovered",
+  "known_usage": {
+    "prompt_tokens": 39150,
+    "completion_tokens": 84091,
+    "total_tokens": 123241
+  },
+  "usage_unavailable_for": "one timeout and one interrupted diagnostic retry; do not treat unknown usage as zero",
+  "schema_failures": 1,
+  "historical_rejected_elements": 44,
+  "current_rejected_elements": [
+    0,
+    0
+  ],
+  "structure_match": 0.0,
+  "first_cache_unchanged": true,
+  "env_unchanged": true
+}

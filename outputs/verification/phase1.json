@@ -1,0 +1,107 @@
+{
+  "python": "3.11.9",
+  "versions": {
+    "uv": "0.13.15",
+    "PyYAML": "6.0.4",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.4",
+    "notebook": "7.6.6",
+    "ollama": "0.6.5"
+  },
+  "commands": [
+    {
+      "name": "parse",
+      "command": "python -m avspec.parse --input spec_pkg --output outputs/spec",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] 파일 읽힘: 5개 읽음\n[Pass] ID 고유성: 중복 0개\n[Pass] 부모 연결: 존재하지 않는 부모 0개\n[Pass] type 값: 다섯 가지 이외의 값 0개\n[Pass] verify_method 값: 세 가지 이외의 값 0개\n[Pass] 메시지 필드: 단위나 범위 등 필드 오류 0개\n[Pass] 센서 주기: 프레임 주기 오류 0개\n[Pass] counts con=12 sys=16 srs=48 messages=10 sensors=4\n",
+      "stderr": ""
+    },
+    {
+      "name": "parse_invalid",
+      "command": "python -m avspec.parse --input spec_pkg_invalid --output outputs/spec_invalid",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "[Pass] 파일 읽힘: 5개 읽음\n[Fail] ID 고유성: 중복 1개\n[Fail] 부모 연결: 존재하지 않는 부모 1개\n[Fail] type 값: 다섯 가지 이외의 값 1개\n[Pass] verify_method 값: 세 가지 이외의 값 0개\n[Fail] 메시지 필드: 단위나 범위 등 필드 오류 1개\n[Pass] 센서 주기: 프레임 주기 오류 0개\n[Pass] counts con=12 sys=16 srs=48 messages=10 sensors=4\n",
+      "stderr": ""
+    },
+    {
+      "name": "index",
+      "command": "python -m avspec.index --input outputs/spec --output outputs/index",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] chunks=91\n",
+      "stderr": ""
+    },
+    {
+      "name": "search",
+      "command": "python -m avspec.search --index outputs/index --queries data/queries_dev.jsonl --top-k 5 --output outputs/search_dev",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] queries=30 hits=26 Recall@5=0.8666666666666667\n",
+      "stderr": ""
+    },
+    {
+      "name": "index_repeat",
+      "command": "python -m avspec.index --input outputs/spec --output outputs/index_repeat",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] chunks=91\n",
+      "stderr": ""
+    },
+    {
+      "name": "search_repeat",
+      "command": "python -m avspec.search --index outputs/index_repeat --queries data/queries_dev.jsonl --top-k 5 --output outputs/search_repeat",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] queries=30 hits=26 Recall@5=0.8666666666666667\n",
+      "stderr": ""
+    },
+    {
+      "name": "search_word",
+      "command": "python -m avspec.search --index outputs/index --queries data/queries_dev.jsonl --top-k 5 --output outputs/search_word --analyzer word",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] queries=30 hits=26 Recall@5=0.8666666666666667\n",
+      "stderr": ""
+    },
+    {
+      "name": "pytest",
+      "command": "python -m pytest -q --junitxml=outputs/verification/pytest.xml",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "........................................................                 [100%]\n56 passed in 9.61s\n",
+      "stderr": ""
+    },
+    {
+      "name": "compliance",
+      "command": "python scripts/check_compliance.py",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Deferred] Req3-12/bonus runtime gates, human judgments and publication approval\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+      "stderr": ""
+    }
+  ],
+  "reproducibility": {
+    "index/chunks.jsonl": {
+      "byte_identical": true,
+      "sha256": "c12aa1bcb1e64cb5440892c7dbd9ce5ef0aad1de78edcce1dac87a4255e18d5e"
+    },
+    "index/index_config.json": {
+      "byte_identical": true,
+      "sha256": "936c12a7060a63bdb0a4a4c094ce163dcaaba8418c2f3f029f8f9b3e92f3f019"
+    },
+    "search_dev/retrieval_results.jsonl": {
+      "byte_identical": true,
+      "sha256": "035edd5e05c6bd31bdb7eb7bf108fa1b84d76c910d643756880cd64dc68d63a5"
+    },
+    "search_dev/retrieval_metrics.json": {
+      "byte_identical": true,
+      "sha256": "c38c9d61c6fa373eeced5a24c72a0740c115363d80a573a7ee8e67bb7266bde7"
+    }
+  },
+  "passed": true
+}

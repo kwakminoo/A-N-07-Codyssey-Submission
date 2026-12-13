@@ -1,0 +1,33 @@
+{
+  "source_directory": "A-N-07_에비오닉스 AI 에이전트 요구사항 기반 SW 아키텍처 생성부터 MBD 코드 생성·검증 하네스까지",
+  "files": {
+    "data/queries_dev.jsonl": "528a6ee15bbd8acbeede576bd74fd2f59dcd1612cdf73f20c605c311560c7fd9",
+    "data/scenarios_dev/baro_spike/expected.json": "2f1471ab8484762e54be806111b6b25580ba9d215d5cf29591f203a264bb0332",
+    "data/scenarios_dev/baro_spike/input.csv": "66d0bf742d1e384b62eb631e80c9626a0d6cabbb99075faabd12bd930b2d8d62",
+    "data/scenarios_dev/early_arm_cmd/expected.json": "23c7bce6377984e1cbe383b89fbf0398fe8a97765956b4cf57c03afb69c051b4",
+    "data/scenarios_dev/early_arm_cmd/input.csv": "99e15d5eb557da9e3ee218545638d4805d33ae37b0ca22ab7b875526b122a17f",
+    "data/scenarios_dev/imu_dropout/expected.json": "1b6373e4faafeb546aad7b2be0c9fdfd9708edbfdd03c8570996b46471f88c5d",
+    "data/scenarios_dev/imu_dropout/input.csv": "eb0b2fa1deebbb1669d5f5c7531b36d760d332151cd21d3ba95c03e97221a21b",
+    "data/scenarios_dev/late_apogee/expected.json": "8512c72d56b85ffbd19505ab8f2b19722d55871a1458adb2c4710dea5360219c",
+    "data/scenarios_dev/late_apogee/input.csv": "4d3b8dc6e78cab8209767957a5573b9fef991ed51f09590c9f7acf99cedfcce8",
+    "data/scenarios_dev/low_battery/expected.json": "eed91c2ebd77e287d78463d579b2c83376c36055f5a59f23994e1f756bc0ac72",
+    "data/scenarios_dev/low_battery/input.csv": "81e86292ad75ca1868851bd7d6f1701e845ff17bfa64e54a04d5471686d02404",
+    "data/scenarios_dev/nominal/expected.json": "1e5d342a89019e24eada82e364e3667023c33b083b74761d2107e0682c693572",
+    "data/scenarios_dev/nominal/input.csv": "b304352eb4e549a10caa4dfdaf345268e3997885b00abbc5167857152bfac585",
+    "plant/faulty_fsm.py": "917e57bca152d5981bec5e66a378e34208e0654fa0b1ca954846294d6c84024e",
+    "plant/plant.py": "6ae3a3fe672f610d36bf7f7ee093aed5ec1b486a14ca23af2d16fdd065c028d3",
+    "plant/plant_scenarios.json": "1766521cef7eec12103a137549e1aa1d2f14edd978c0c061f1e08323534c4f55",
+    "docs/PROVIDED_README.md": "5099f1a928d553b110cecfe3b2b7bbceb8e408109bc6d37b824ab0b26ba170bb",
+    "spec_pkg/conops.csv": "9f46a7f6257ddc37a29d2124410910917bb6317ae471c74de2d8463a9e8fb1fb",
+    "spec_pkg/hardware.yaml": "4d587df7a09a6027a47e8c995273b7de903f9d9dcc37101d7ee4b5fe2d22f9d5",
+    "spec_pkg/interfaces.yaml": "473dd884f0fd8c7a66cf1c78f2f7b5cef41b4ca190f43b6197c4329494b45307",
+    "spec_pkg/software_requirements.csv": "32f0528f830fd5faa4eb19a133566b535f603855938d212c40cc570aeac41ace",
+    "spec_pkg/system_requirements.csv": "d5ddd75430d0d76632d987189ec0c820fd15433c7e90c401ca847fac64260839",
+    "spec_pkg_invalid/conops.csv": "9f46a7f6257ddc37a29d2124410910917bb6317ae471c74de2d8463a9e8fb1fb",
+    "spec_pkg_invalid/hardware.yaml": "4d587df7a09a6027a47e8c995273b7de903f9d9dcc37101d7ee4b5fe2d22f9d5",
+    "spec_pkg_invalid/interfaces.yaml": "996999f062e9aa8ff2ee56e2f050df6c10fc0455ff7881b1300220e03726837f",
+    "spec_pkg_invalid/software_requirements.csv": "084790d8773ad83ad9a407346848ac145d2f8b69b44c47f4fa29e8a8855f1ba4",
+    "spec_pkg_invalid/system_requirements.csv": "d5ddd75430d0d76632d987189ec0c820fd15433c7e90c401ca847fac64260839",
+    "출력_규격.md": "00c12a53c6dd05292d3222b80122b5fc6a8678add6d0ea58ebcb3050f1e66484"
+  }
+}

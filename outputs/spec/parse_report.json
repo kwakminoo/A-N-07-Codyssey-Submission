@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "con": 12,
+    "sys": 16,
+    "srs": 48,
+    "messages": 10,
+    "sensors": 4
+  },
+  "checks": [
+    {
+      "name": "files_readable",
+      "passed": true,
+      "detail": "파일 읽힘: 5개 읽음",
+      "errors": []
+    },
+    {
+      "name": "unique_ids",
+      "passed": true,
+      "detail": "ID 고유성: 중복 0개",
+      "errors": []
+    },
+    {
+      "name": "parents_exist",
+      "passed": true,
+      "detail": "부모 연결: 존재하지 않는 부모 0개",
+      "errors": []
+    },
+    {
+      "name": "valid_types",
+      "passed": true,
+      "detail": "type 값: 다섯 가지 이외의 값 0개",
+      "errors": []
+    },
+    {
+      "name": "valid_verify_methods",
+      "passed": true,
+      "detail": "verify_method 값: 세 가지 이외의 값 0개",
+      "errors": []
+    },
+    {
+      "name": "message_fields",
+      "passed": true,
+      "detail": "메시지 필드: 단위나 범위 등 필드 오류 0개",
+      "errors": []
+    },
+    {
+      "name": "sensor_periods",
+      "passed": true,
+      "detail": "센서 주기: 프레임 주기 오류 0개",
+      "errors": []
+    },
+    {
+      "name": "positive_counts",
+      "passed": true,
+      "detail": "counts con=12 sys=16 srs=48 messages=10 sensors=4",
+      "errors": []
+    }
+  ],
+  "passed": true,
+  "source_dir": "../../spec_pkg"
+}

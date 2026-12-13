@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "command": "python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --output outputs/arch",
+      "exit_code": 0,
+      "stdout": "[Pass] functions=19 components=9 links=31 rejected=0\n",
+      "sha256": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7",
+      "matches_live": true
+    },
+    {
+      "run": 2,
+      "command": "python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --output outputs/arch",
+      "exit_code": 0,
+      "stdout": "[Pass] functions=19 components=9 links=31 rejected=0\n",
+      "sha256": "a3e32bf43afddacade7ee49b61435ad706e24383ad44958edfe4d1eb07040da7",
+      "matches_live": true
+    }
+  ],
+  "api_calls": 0,
+  "network_calls": 0,
+  "key_reads": 0,
+  "identical": true,
+  "original_live_archive": "outputs/arch_live_original"
+}

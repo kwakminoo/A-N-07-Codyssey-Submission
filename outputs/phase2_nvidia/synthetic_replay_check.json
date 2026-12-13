@@ -1,0 +1,13 @@
+{
+  "scope": "unrelated_synthetic_actual_live_cache",
+  "official_architecture_measurement": false,
+  "replays": 2,
+  "sha256": [
+    "ccfb66ee875c9faf735564355dda2977b3de036a3ec5e34e21e2f81f4bd4e2cb",
+    "ccfb66ee875c9faf735564355dda2977b3de036a3ec5e34e21e2f81f4bd4e2cb"
+  ],
+  "identical": true,
+  "api_calls": 0,
+  "network_calls": 0,
+  "key_reads": 0
+}

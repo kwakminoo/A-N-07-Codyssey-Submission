@@ -1,0 +1,23 @@
+[
+  {
+    "command": "python -m aveval.evaluate --config configs/dev.yaml --output outputs/dev",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "[Fail] gates=1/5 kind=development\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m aveval.evaluate --config configs/eval.yaml --output outputs/challenge --challenge spec_patch:.local/final_master/spec_patch",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "[Pass] challenge code_changed=false\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m aveval.evaluate --config .local/final_master/mock_eval.yaml --output outputs/mock_eval",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "[Fail] gates=2/6 kind=mock_interface_only\n",
+    "stderr": ""
+  }
+]

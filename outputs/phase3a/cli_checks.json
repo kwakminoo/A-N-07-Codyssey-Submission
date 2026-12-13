@@ -1,0 +1,127 @@
+{
+  "commands": [
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] requirements=48 linked=47\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=approved_rules requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace",
+      "expected": 0
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] trace classify: ValueError: human adoption table incomplete or ambiguous: SRS-005/SRS-044\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace",
+      "expected": 1
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace_candidates --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate events=50 numeric_check_status=adoption_pending\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace_candidates --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] requirements=48 linked=47\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace_repeat",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=approved_rules requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace_repeat",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace_candidates_repeat --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate events=50 numeric_check_status=adoption_pending\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace_candidates_repeat --draft",
+      "expected": 0
+    }
+  ],
+  "reproducible_files": {
+    "outputs\\trace\\architecture_review.json": "063f9bf1bd23de71bf72c66f339f81b62068f63c4942b77cc8e4fef0974210cb",
+    "outputs\\trace\\trace_matrix.csv": "d83367dcb562e7da3ebd102309ac7488039638271ffe9e5441bc5c3781b2f274",
+    "outputs\\trace\\trace_report.json": "da21313d7a69444e0fca6b6375cd3cbccf4354e8b842b122a6eb486cb3b78ffd",
+    "outputs\\trace_candidates\\architecture_review.json": "063f9bf1bd23de71bf72c66f339f81b62068f63c4942b77cc8e4fef0974210cb",
+    "outputs\\trace_candidates\\classification_report.json": "1dd8ffb7f38d44cc8fb996f88bcdcc1f17d64bf67d84ff5af67da5a3f67bcc45",
+    "outputs\\trace_candidates\\error_log.csv": "2684cabe0a49a07cd63b3366c8f35ac4cbd3e3d4ff041544509e0de4a73817ff",
+    "outputs\\trace_candidates\\trace_report.json": "abde3e52a87119bd3ddf8f3a0da23304ec32662b16f50853831dcf11386613d9"
+  },
+  "counters": {
+    "sdk": 0,
+    "key": 0,
+    "network": 0
+  },
+  "final_error_log_absent_pending_adoption": true
+}

@@ -1,0 +1,113 @@
+{
+  "commands": [
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] requirements=48 linked=47\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace",
+      "expected": 0
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] trace check: ValueError: human approval of trace policy is pending; use --draft for candidates\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace",
+      "expected": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] trace classify: ValueError: human approval of trace policy is pending; use --draft for candidates\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace",
+      "expected": 1
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace_candidates --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate events=50 numeric_check_status=pending\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace_candidates --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] requirements=48 linked=47\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace_repeat",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=3 interface_mismatches=3\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace_candidates_repeat --draft",
+      "expected": 0
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=candidate events=50 numeric_check_status=pending\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace_candidates_repeat --draft",
+      "expected": 0
+    }
+  ],
+  "reproducible_files": {
+    "outputs\\trace\\trace_matrix.csv": "d83367dcb562e7da3ebd102309ac7488039638271ffe9e5441bc5c3781b2f274",
+    "outputs\\trace_candidates\\architecture_review.json": "1bbdb4b70152ca884261270ff07b3a04c8d6db129391b9478a9620aa5bb26e68",
+    "outputs\\trace_candidates\\classification_report.json": "cc4a11ad2e35f6462e1d4262080464152d1dfb037b85ff2498618dab36dc2a0e",
+    "outputs\\trace_candidates\\error_log.csv": "2684cabe0a49a07cd63b3366c8f35ac4cbd3e3d4ff041544509e0de4a73817ff",
+    "outputs\\trace_candidates\\trace_report.json": "012e3b333569f1655f2d07c5b849aa7b430a91c628c8d2d2ef67d78acb02229c"
+  },
+  "counters": {
+    "sdk": 0,
+    "key": 0,
+    "network": 0
+  },
+  "pending_final_outputs_absent": true
+}

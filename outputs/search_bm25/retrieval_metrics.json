@@ -1,0 +1,91 @@
+{
+  "k": 5,
+  "queries": 30,
+  "hits": 26,
+  "recall_at_k": 0.8666666666666667,
+  "failures": [
+    {
+      "query_id": "Q-DEV-27",
+      "gold_ids": [
+        "SRS-010"
+      ],
+      "retrieved_ids": [
+        "CON-004",
+        "SRS-001",
+        "CON-007",
+        "CON-005",
+        "SRS-002"
+      ]
+    },
+    {
+      "query_id": "Q-DEV-28",
+      "gold_ids": [
+        "SRS-012"
+      ],
+      "retrieved_ids": [
+        "SRS-007",
+        "SRS-002",
+        "CON-003",
+        "SYS-003",
+        "SRS-044"
+      ]
+    },
+    {
+      "query_id": "Q-DEV-29",
+      "gold_ids": [
+        "SRS-018"
+      ],
+      "retrieved_ids": [
+        "SRS-038",
+        "SRS-028",
+        "SRS-024",
+        "CON-001",
+        "SRS-036"
+      ]
+    },
+    {
+      "query_id": "Q-DEV-30",
+      "gold_ids": [
+        "SRS-029"
+      ],
+      "retrieved_ids": [
+        "CON-009",
+        "SYS-010",
+        "SYS-014",
+        "SYS-013",
+        "SYS-007"
+      ]
+    }
+  ],
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "tokenizer": "lowercase whitespace-boundary character 2-5 grams",
+    "query_tf": "unique terms",
+    "idf": "log(1 + (N - df + 0.5) / (df + 0.5))",
+    "tie_break": "chunk_id ascending",
+    "chunks": 91
+  },
+  "by_query_language": {
+    "korean": {
+      "queries": 10,
+      "hits": 6,
+      "recall_at_k": 0.6
+    },
+    "english": {
+      "queries": 0,
+      "hits": 0,
+      "recall_at_k": 0.0
+    },
+    "mixed": {
+      "queries": 20,
+      "hits": 20,
+      "recall_at_k": 1.0
+    },
+    "other": {
+      "queries": 0,
+      "hits": 0,
+      "recall_at_k": 0.0
+    }
+  }
+}

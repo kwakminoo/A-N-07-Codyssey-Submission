@@ -1,0 +1,26 @@
+[
+  {
+    "name": "course_live_permission_gate",
+    "command": "python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm live --output outputs/arch",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "",
+    "stderr": "[Fail] arch: external course-data permission is not confirmed\n"
+  },
+  {
+    "name": "course_replay_missing_cache",
+    "command": "python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --output outputs/arch",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "",
+    "stderr": "[Fail] arch: missing cache prompt_sha256=489321da013cc88e8e7ee27e8e536ff43241bcb669861b886f8a99f8153a2a4d\n"
+  },
+  {
+    "name": "compliance",
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Deferred] Official course-data Live/replay measurements pending external-data permission; Req4-12/bonus and human judgments\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,15 @@
+scenario_set: dev
+evaluation_kind: development
+spec: outputs/spec
+index: outputs/index
+arch: outputs/arch
+search: outputs/search_dev
+queries: data/queries_dev.jsonl
+trace: outputs/trace
+model: outputs/model
+codegen: generated
+tests: generated_tests
+test_results: outputs/tests/junit.xml
+scenarios: outputs/scenarios_dev
+closed_loop: outputs/closed_loop
+plant_scenarios: plant/plant_scenarios.json

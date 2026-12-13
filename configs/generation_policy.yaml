@@ -1,0 +1,13 @@
+status: pending
+approved_by: null
+stages:
+  design:
+    decisions_approved: false
+    external_permission: false
+    policy_reference: docs/EXTERNAL_API_POLICY.md
+    constraints: {}
+  statemodel:
+    decisions_approved: false
+    external_permission: false
+    policy_reference: docs/EXTERNAL_API_POLICY.md
+    constraints: {}

@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "api_timeout",
+    "output": "outputs/arch",
+    "client_timeout_seconds": 60,
+    "response_usage": null,
+    "evidence": "outputs/arch/generation_log.jsonl",
+    "action": "increased transport timeout"
+  },
+  {
+    "kind": "empty_final_json",
+    "output": "outputs/arch",
+    "completion_tokens": 8192,
+    "raw_response_characters": 0,
+    "evidence": "outputs/arch/rejected_responses.jsonl",
+    "original_error_label": "credential_content",
+    "corrected_interpretation": "json_invalid: no final JSON before completion budget exhausted",
+    "action": "preserved old record; fixed error classification and raised max_tokens to32768"
+  },
+  {
+    "kind": "diagnostic_retry_interrupted",
+    "reason": "stopped remaining same-budget retry after deterministic token-budget failure was established",
+    "in_flight_call_id": null,
+    "usage": null,
+    "accounting_limit": "completion-only logging did not persist this in-flight call before process interruption; usage is unknown"
+  },
+  {
+    "kind": "citation_and_reference_rejection",
+    "rejected_elements": 26,
+    "reason_counts": {
+      "evidence_not_retrieved": 21,
+      "unknown_evidence": 21,
+      "requirement_not_in_evidence": 21,
+      "unknown_requirement": 6,
+      "invalid_function_reference": 9,
+      "invalid_component_reference": 5
+    },
+    "response_cache_preserved": true,
+    "original_generation_settings": {
+      "max_tokens": 32768
+    },
+    "action": "clarified exact chunk_id versus requirement ref_id; explicit requirement-evidence mapping from source; selected all10 actual message chunks; validation rules unchanged"
+  },
+  {
+    "kind": "component_requirement_evidence_missing",
+    "rejected_elements": 18,
+    "evidence": "outputs/arch/rejected_elements.jsonl",
+    "action": "clarified logical software components and required requirement chunks in prompt and schema descriptions; no posthoc citation repair"
+  },
+  {
+    "kind": "replay_verifier_import_path",
+    "error": "ModuleNotFoundError for avagent before verification entrypoint ran",
+    "api_calls": 0,
+    "action": "added workspace root to local verifier import path; then official module entrypoint executed twice successfully"
+  }
+]

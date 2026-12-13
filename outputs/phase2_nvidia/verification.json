@@ -1,0 +1,14 @@
+[
+  {
+    "command": "python -m pytest -q --junitxml=outputs/phase2_nvidia/pytest.xml",
+    "exit_code": 0,
+    "stdout": "........................................................................ [ 71%]\n.............................                                            [100%]\n101 passed in 10.31s\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Deferred] Official course-data Live/replay measurements pending external-data permission; Req4-12/bonus and human judgments\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  }
+]

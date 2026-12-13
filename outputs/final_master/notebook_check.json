@@ -1,0 +1,13 @@
+{
+  "command": "python -m nbconvert --to notebook --execute --inplace notebooks/verification.ipynb --ExecutePreprocessor.kernel_name=codyssey311 --ExecutePreprocessor.timeout=60",
+  "exit_code": 0,
+  "kernel_version": "3.11.9",
+  "cells_executed": 3,
+  "initial_default_kernel": "3.13.7",
+  "correction": "project-local 3.11 kernelspec and direct nbconvert module",
+  "warnings": [
+    "Windows Proactor selector thread fallback",
+    "Local Jupyter kernel TCP warning"
+  ],
+  "llm_calls": 0
+}

@@ -1,0 +1,952 @@
+{
+  "functions": [
+    {
+      "id": "FN-001",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "InputValidator",
+      "req_ids": [
+        "SRS-024",
+        "SRS-039",
+        "SRS-040",
+        "SRS-041",
+        "SRS-042",
+        "SRS-043",
+        "SRS-044",
+        "SRS-045",
+        "SRS-046",
+        "SRS-047",
+        "SRS-048"
+      ],
+      "inputs": [
+        "IMU_DATA",
+        "BARO_DATA",
+        "BATT_DATA",
+        "GNSS_DATA",
+        "GND_CMD"
+      ],
+      "outputs": [
+        "VALIDATED_MESSAGE"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-024",
+        "srs:SRS-039",
+        "srs:SRS-040",
+        "srs:SRS-041",
+        "srs:SRS-042",
+        "srs:SRS-043",
+        "srs:SRS-044",
+        "srs:SRS-045",
+        "srs:SRS-046",
+        "srs:SRS-047",
+        "srs:SRS-048"
+      ]
+    },
+    {
+      "id": "FN-002",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "MessageBufferAndSequencer",
+      "req_ids": [
+        "SRS-035",
+        "SRS-038"
+      ],
+      "inputs": [
+        "VALIDATED_MESSAGE"
+      ],
+      "outputs": [
+        "SEQUENCED_MESSAGE"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-035",
+        "srs:SRS-038"
+      ]
+    },
+    {
+      "id": "FN-003",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "StateMachine",
+      "req_ids": [
+        "CON-001",
+        "SRS-001",
+        "SYS-001"
+      ],
+      "inputs": [
+        "SEQUENCED_MESSAGE",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-001",
+        "srs:SRS-001",
+        "sys:SYS-001"
+      ]
+    },
+    {
+      "id": "FN-004",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "ArmDisarmController",
+      "req_ids": [
+        "CON-002",
+        "CON-003",
+        "SRS-003",
+        "SRS-004",
+        "SRS-005",
+        "SRS-006",
+        "SRS-007",
+        "SRS-044",
+        "SYS-002",
+        "SYS-003"
+      ],
+      "inputs": [
+        "GND_CMD",
+        "GNSS_DATA",
+        "BATT_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "FAULT_EVT",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-002",
+        "con:CON-003",
+        "srs:SRS-003",
+        "srs:SRS-004",
+        "srs:SRS-005",
+        "srs:SRS-006",
+        "srs:SRS-007",
+        "srs:SRS-044",
+        "sys:SYS-002",
+        "sys:SYS-003"
+      ]
+    },
+    {
+      "id": "FN-005",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "LaunchDetector",
+      "req_ids": [
+        "CON-004",
+        "SRS-008",
+        "SRS-009",
+        "SYS-004"
+      ],
+      "inputs": [
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-004",
+        "srs:SRS-008",
+        "srs:SRS-009",
+        "sys:SYS-004"
+      ]
+    },
+    {
+      "id": "FN-006",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "BurnoutDetector",
+      "req_ids": [
+        "CON-005",
+        "SRS-010",
+        "SRS-011",
+        "SYS-005"
+      ],
+      "inputs": [
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-005",
+        "srs:SRS-010",
+        "srs:SRS-011",
+        "sys:SYS-005"
+      ]
+    },
+    {
+      "id": "FN-007",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "ApogeeDetector",
+      "req_ids": [
+        "CON-006",
+        "SRS-012",
+        "SRS-013",
+        "SRS-016",
+        "SYS-006"
+      ],
+      "inputs": [
+        "BARO_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-006",
+        "srs:SRS-012",
+        "srs:SRS-013",
+        "srs:SRS-016",
+        "sys:SYS-006"
+      ]
+    },
+    {
+      "id": "FN-008",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "PyroCommandManager",
+      "req_ids": [
+        "CON-006",
+        "SRS-014",
+        "SRS-015",
+        "SRS-025",
+        "SYS-006"
+      ],
+      "inputs": [
+        "STATE_EVT",
+        "BARO_DATA"
+      ],
+      "outputs": [
+        "PYRO_CMD"
+      ],
+      "evidence_chunks": [
+        "con:CON-006",
+        "srs:SRS-014",
+        "srs:SRS-015",
+        "srs:SRS-025",
+        "sys:SYS-006"
+      ]
+    },
+    {
+      "id": "FN-009",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "DescentDetector",
+      "req_ids": [
+        "CON-007",
+        "SRS-017",
+        "SYS-007"
+      ],
+      "inputs": [
+        "BARO_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-007",
+        "srs:SRS-017",
+        "sys:SYS-007"
+      ]
+    },
+    {
+      "id": "FN-010",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "LandingDetector",
+      "req_ids": [
+        "CON-007",
+        "CON-008",
+        "SRS-018",
+        "SRS-027",
+        "SYS-007",
+        "SYS-008"
+      ],
+      "inputs": [
+        "BARO_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-007",
+        "con:CON-008",
+        "srs:SRS-018",
+        "srs:SRS-027",
+        "sys:SYS-007",
+        "sys:SYS-008"
+      ]
+    },
+    {
+      "id": "FN-011",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "ImuHealthMonitor",
+      "req_ids": [
+        "SRS-022",
+        "SRS-023",
+        "SYS-009"
+      ],
+      "inputs": [
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT",
+        "FAULT_EVT"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "sys:SYS-009"
+      ]
+    },
+    {
+      "id": "FN-012",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "BatteryHealthMonitor",
+      "req_ids": [
+        "SRS-029",
+        "SRS-030",
+        "SRS-031",
+        "SYS-010"
+      ],
+      "inputs": [
+        "BATT_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "STATE_EVT",
+        "FAULT_EVT"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031",
+        "sys:SYS-010"
+      ]
+    },
+    {
+      "id": "FN-013",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "SafeStateHandler",
+      "req_ids": [
+        "CON-009",
+        "SRS-026",
+        "SRS-028",
+        "SRS-034"
+      ],
+      "inputs": [
+        "GND_CMD",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "FAULT_EVT",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-009",
+        "srs:SRS-026",
+        "srs:SRS-028",
+        "srs:SRS-034"
+      ]
+    },
+    {
+      "id": "FN-014",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "TelemetrySender",
+      "req_ids": [
+        "CON-010",
+        "SRS-032",
+        "SRS-033",
+        "SRS-048",
+        "SYS-011"
+      ],
+      "inputs": [
+        "STATE_EVT",
+        "BARO_DATA",
+        "BATT_DATA"
+      ],
+      "outputs": [
+        "TELEMETRY"
+      ],
+      "evidence_chunks": [
+        "con:CON-010",
+        "srs:SRS-032",
+        "srs:SRS-033",
+        "srs:SRS-048",
+        "sys:SYS-011"
+      ]
+    },
+    {
+      "id": "FN-015",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "BeaconSender",
+      "req_ids": [
+        "CON-008",
+        "SRS-019",
+        "SRS-020",
+        "SRS-021",
+        "SYS-008"
+      ],
+      "inputs": [
+        "GNSS_DATA",
+        "STATE_EVT"
+      ],
+      "outputs": [
+        "BEACON"
+      ],
+      "evidence_chunks": [
+        "con:CON-008",
+        "srs:SRS-019",
+        "srs:SRS-020",
+        "srs:SRS-021",
+        "sys:SYS-008"
+      ]
+    },
+    {
+      "id": "FN-016",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "FlightRecorder",
+      "req_ids": [
+        "CON-011",
+        "SYS-013"
+      ],
+      "inputs": [
+        "TELEMETRY",
+        "STATE_EVT"
+      ],
+      "outputs": [],
+      "evidence_chunks": [
+        "con:CON-011",
+        "sys:SYS-013"
+      ]
+    },
+    {
+      "id": "FN-017",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "FrameScheduler",
+      "req_ids": [
+        "SRS-036",
+        "SRS-037",
+        "SYS-012"
+      ],
+      "inputs": [
+        "VALIDATED_MESSAGE"
+      ],
+      "outputs": [],
+      "evidence_chunks": [
+        "srs:SRS-036",
+        "srs:SRS-037",
+        "sys:SYS-012"
+      ]
+    },
+    {
+      "id": "FN-018",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "GroundCommandInterface",
+      "req_ids": [
+        "CON-002",
+        "SYS-015"
+      ],
+      "inputs": [
+        "GND_CMD"
+      ],
+      "outputs": [],
+      "evidence_chunks": [
+        "con:CON-002",
+        "sys:SYS-015"
+      ]
+    },
+    {
+      "id": "FN-019",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "GpsPositionCache",
+      "req_ids": [
+        "SRS-019",
+        "SRS-044"
+      ],
+      "inputs": [
+        "GNSS_DATA"
+      ],
+      "outputs": [],
+      "evidence_chunks": [
+        "srs:SRS-019",
+        "srs:SRS-044"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "LC-001",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "InputProcessingComponent",
+      "function_ids": [
+        "FN-001",
+        "FN-002",
+        "FN-017"
+      ],
+      "req_ids": [
+        "SRS-024",
+        "SRS-035",
+        "SRS-036",
+        "SRS-037",
+        "SRS-038",
+        "SRS-039",
+        "SRS-040",
+        "SRS-041",
+        "SRS-042",
+        "SRS-043",
+        "SRS-044",
+        "SRS-045",
+        "SRS-046",
+        "SRS-047",
+        "SRS-048",
+        "SYS-012"
+      ],
+      "message_ids": [
+        "BARO_DATA",
+        "BATT_DATA",
+        "GND_CMD",
+        "GNSS_DATA",
+        "IMU_DATA"
+      ],
+      "evidence_chunks": [
+        "srs:SRS-024",
+        "srs:SRS-035",
+        "srs:SRS-036",
+        "srs:SRS-037",
+        "srs:SRS-038",
+        "srs:SRS-039",
+        "srs:SRS-040",
+        "srs:SRS-041",
+        "srs:SRS-042",
+        "srs:SRS-043",
+        "srs:SRS-044",
+        "srs:SRS-045",
+        "srs:SRS-046",
+        "srs:SRS-047",
+        "srs:SRS-048",
+        "sys:SYS-012"
+      ]
+    },
+    {
+      "id": "LC-002",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "FlightStateComponent",
+      "function_ids": [
+        "FN-003"
+      ],
+      "req_ids": [
+        "CON-001",
+        "SRS-001",
+        "SYS-001"
+      ],
+      "message_ids": [
+        "BARO_DATA",
+        "BATT_DATA",
+        "GNSS_DATA",
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-001",
+        "srs:SRS-001",
+        "sys:SYS-001"
+      ]
+    },
+    {
+      "id": "LC-003",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "ArmingComponent",
+      "function_ids": [
+        "FN-004",
+        "FN-018",
+        "FN-019"
+      ],
+      "req_ids": [
+        "CON-002",
+        "CON-003",
+        "SRS-003",
+        "SRS-004",
+        "SRS-005",
+        "SRS-006",
+        "SRS-007",
+        "SRS-044",
+        "SYS-002",
+        "SYS-003",
+        "SYS-015"
+      ],
+      "message_ids": [
+        "BATT_DATA",
+        "GND_CMD",
+        "GNSS_DATA",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-002",
+        "con:CON-003",
+        "srs:SRS-003",
+        "srs:SRS-004",
+        "srs:SRS-005",
+        "srs:SRS-006",
+        "srs:SRS-007",
+        "srs:SRS-044",
+        "sys:SYS-002",
+        "sys:SYS-003",
+        "sys:SYS-015"
+      ]
+    },
+    {
+      "id": "LC-004",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "AscentComponent",
+      "function_ids": [
+        "FN-005",
+        "FN-006"
+      ],
+      "req_ids": [
+        "CON-004",
+        "CON-005",
+        "SRS-008",
+        "SRS-009",
+        "SRS-010",
+        "SRS-011",
+        "SYS-004",
+        "SYS-005"
+      ],
+      "message_ids": [
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-004",
+        "con:CON-005",
+        "srs:SRS-008",
+        "srs:SRS-009",
+        "srs:SRS-010",
+        "srs:SRS-011",
+        "sys:SYS-004",
+        "sys:SYS-005"
+      ]
+    },
+    {
+      "id": "LC-005",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "ApogeeDeploymentComponent",
+      "function_ids": [
+        "FN-007",
+        "FN-008"
+      ],
+      "req_ids": [
+        "CON-006",
+        "SRS-012",
+        "SRS-013",
+        "SRS-014",
+        "SRS-015",
+        "SRS-016",
+        "SYS-006"
+      ],
+      "message_ids": [
+        "BARO_DATA",
+        "PYRO_CMD",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-006",
+        "srs:SRS-012",
+        "srs:SRS-013",
+        "srs:SRS-014",
+        "srs:SRS-015",
+        "srs:SRS-016",
+        "sys:SYS-006"
+      ]
+    },
+    {
+      "id": "LC-006",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "DescentRecoveryComponent",
+      "function_ids": [
+        "FN-009",
+        "FN-010"
+      ],
+      "req_ids": [
+        "CON-007",
+        "CON-008",
+        "SRS-017",
+        "SRS-018",
+        "SRS-027",
+        "SYS-007",
+        "SYS-008"
+      ],
+      "message_ids": [
+        "BARO_DATA",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-007",
+        "con:CON-008",
+        "srs:SRS-017",
+        "srs:SRS-018",
+        "srs:SRS-027",
+        "sys:SYS-007",
+        "sys:SYS-008"
+      ]
+    },
+    {
+      "id": "LC-007",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "FaultSafeComponent",
+      "function_ids": [
+        "FN-011",
+        "FN-012",
+        "FN-013"
+      ],
+      "req_ids": [
+        "CON-009",
+        "SRS-022",
+        "SRS-023",
+        "SRS-026",
+        "SRS-028",
+        "SRS-029",
+        "SRS-030",
+        "SRS-031",
+        "SRS-034",
+        "SYS-009",
+        "SYS-010"
+      ],
+      "message_ids": [
+        "BATT_DATA",
+        "FAULT_EVT",
+        "GND_CMD",
+        "IMU_DATA",
+        "STATE_EVT"
+      ],
+      "evidence_chunks": [
+        "con:CON-009",
+        "srs:SRS-022",
+        "srs:SRS-023",
+        "srs:SRS-026",
+        "srs:SRS-028",
+        "srs:SRS-029",
+        "srs:SRS-030",
+        "srs:SRS-031",
+        "srs:SRS-034",
+        "sys:SYS-009",
+        "sys:SYS-010"
+      ]
+    },
+    {
+      "id": "LC-008",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "TelemetryBeaconComponent",
+      "function_ids": [
+        "FN-014",
+        "FN-015"
+      ],
+      "req_ids": [
+        "CON-008",
+        "CON-010",
+        "SRS-019",
+        "SRS-020",
+        "SRS-021",
+        "SRS-032",
+        "SRS-033",
+        "SRS-048",
+        "SYS-008",
+        "SYS-011"
+      ],
+      "message_ids": [
+        "BARO_DATA",
+        "BATT_DATA",
+        "BEACON",
+        "FAULT_EVT",
+        "GNSS_DATA",
+        "STATE_EVT",
+        "TELEMETRY"
+      ],
+      "evidence_chunks": [
+        "con:CON-008",
+        "con:CON-010",
+        "srs:SRS-019",
+        "srs:SRS-020",
+        "srs:SRS-021",
+        "srs:SRS-032",
+        "srs:SRS-033",
+        "srs:SRS-048",
+        "sys:SYS-008",
+        "sys:SYS-011"
+      ]
+    },
+    {
+      "id": "LC-009",
+      "call_id": "CALL-1682fa930f584d3aa81cfc53085450ab",
+      "name": "FlightDataComponent",
+      "function_ids": [
+        "FN-016"
+      ],
+      "req_ids": [
+        "CON-011",
+        "SYS-013"
+      ],
+      "message_ids": [
+        "STATE_EVT",
+        "TELEMETRY"
+      ],
+      "evidence_chunks": [
+        "con:CON-011",
+        "sys:SYS-013"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "LC-001",
+      "to": "LC-002",
+      "message_id": "BARO_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-002",
+      "message_id": "BATT_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-002",
+      "message_id": "GNSS_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-002",
+      "message_id": "IMU_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-003",
+      "message_id": "BATT_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-003",
+      "message_id": "GND_CMD"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-003",
+      "message_id": "GNSS_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-004",
+      "message_id": "IMU_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-005",
+      "message_id": "BARO_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-006",
+      "message_id": "BARO_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-007",
+      "message_id": "BATT_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-007",
+      "message_id": "IMU_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-008",
+      "message_id": "BARO_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-008",
+      "message_id": "BATT_DATA"
+    },
+    {
+      "from": "LC-001",
+      "to": "LC-008",
+      "message_id": "GNSS_DATA"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-003",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-004",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-005",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-006",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-007",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-002",
+      "to": "LC-008",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-003",
+      "to": "LC-002",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-004",
+      "to": "LC-002",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-005",
+      "to": "LC-002",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-005",
+      "to": "LC-006",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-006",
+      "to": "LC-002",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-006",
+      "to": "LC-008",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-007",
+      "to": "LC-002",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-007",
+      "to": "LC-006",
+      "message_id": "STATE_EVT"
+    },
+    {
+      "from": "LC-007",
+      "to": "LC-008",
+      "message_id": "FAULT_EVT"
+    },
+    {
+      "from": "LC-008",
+      "to": "LC-002",
+      "message_id": "TELEMETRY"
+    }
+  ]
+}

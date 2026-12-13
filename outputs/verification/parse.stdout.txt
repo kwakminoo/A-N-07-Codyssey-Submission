@@ -1,0 +1,8 @@
+[Pass] 파일 읽힘: 5개 읽음
+[Pass] ID 고유성: 중복 0개
+[Pass] 부모 연결: 존재하지 않는 부모 0개
+[Pass] type 값: 다섯 가지 이외의 값 0개
+[Pass] verify_method 값: 세 가지 이외의 값 0개
+[Pass] 메시지 필드: 단위나 범위 등 필드 오류 0개
+[Pass] 센서 주기: 프레임 주기 오류 0개
+[Pass] counts con=12 sys=16 srs=48 messages=10 sensors=4

@@ -1,0 +1,30 @@
+{
+  "status": "user_confirmed",
+  "repository": "https://github.com/kwakminoo/A-N-07-Codyssey-Submission",
+  "request": "제출용 공개 깃허브 저장소를 만들어서 거기에 제출해야할것들을 모두 저장해주고 링크를 알려줘",
+  "redistribution_confirmation": "제공 자료와 캐시·산출물도 공개 제출 허용 확인됨",
+  "confirmed_by": "user in this conversation",
+  "date_kst": "2026-12-13",
+  "scope": [
+    "current submission source",
+    "provided specifications and development data",
+    "provided plant",
+    "actual LLM caches",
+    "derived outputs and verification reports",
+    "submission documentation and notebook"
+  ],
+  "excluded": [
+    "existing private Git history",
+    "original photographs",
+    "mission photo transcription",
+    "API keys and credentials",
+    "personal machine information",
+    "eval_data",
+    "virtual environments"
+  ],
+  "limits": [
+    "This records the user confirmation; it is not an independent legal verification of third-party rights.",
+    "Publication approval does not approve conflict adoption, safety decisions, stage API transmission, generated designs or human review.",
+    "The existing origin remains private."
+  ]
+}

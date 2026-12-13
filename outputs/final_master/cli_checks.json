@@ -1,0 +1,154 @@
+{
+  "commands": [
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] design: design decisions and stage-specific external permission are pending\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avagent.design --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm live --output outputs/design",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] design: missing cache prompt_sha256=40fc774b265329a86aeadc66098d0a44f4f797bf3dfd16384f46d757cb9bad14\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avagent.design --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm replay --output outputs/design",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] statemodel: statemodel decisions and stage-specific external permission are pending\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avagent.statemodel --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm live --output outputs/model",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] statemodel: missing cache prompt_sha256=6b5387fb2cbaa32598f1a659dec6069b85f3c9a4a0d3e4af2e866b8f3d706dbf\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avagent.statemodel --config configs/agent.yaml --arch outputs/arch --spec outputs/spec --llm replay --output outputs/model",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] review queue: [Errno 2] No such file or directory: 'outputs\\\\model\\\\state_model.json'\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avreview.queue --arch outputs/arch --design outputs/design --model outputs/model --policy configs/review_policy.yaml --output outputs/review",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 0,
+      "stdout": "[Pass] required=7 reviewed=0 pending=7 invalid=0\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avreview.queue --arch outputs/arch --policy configs/review_policy.yaml --output outputs/review",
+      "expected_exit_code": 0
+    },
+    {
+      "exit_code": 1,
+      "stdout": "[Fail] required=7 reviewed=0 pending=FN-004,FN-008,FN-012,FN-013,LC-003,LC-005,LC-007 invalid=\n",
+      "stderr": "",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avreview.status --output outputs/review",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] codegen: unfinished review artifact_ids=FN-004,FN-008,FN-012,FN-013,LC-003,LC-005,LC-007\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avmbd.codegen --model outputs/model --flow outputs/design --review outputs/review --output generated",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] codegen: unfinished review artifact_ids=FN-004,FN-008,FN-012,FN-013,LC-003,LC-005,LC-007\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avmbd.codegen --model outputs/model --flow outputs/design --review outputs/review --output outputs/final_master/blocked_codegen",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] testgen: ValueError: human test design approval is pending\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avmbd.testgen --model outputs/model --codegen generated --spec outputs/spec --output generated_tests",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] scenarios: FileNotFoundError: [Errno 2] No such file or directory: '<USERPROFILE>\\\\Desktop\\\\Cusor-Project\\\\[A-N-07] 코디세이\\\\generated\\\\codegen_manifest.json'\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avmbd.run_scenarios --codegen generated --scenarios data/scenarios_dev --output outputs/scenarios_dev",
+      "expected_exit_code": 1
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[Fail] closed loop: ValueError: human safety invariant approval is pending\n",
+      "counters": {
+        "sdk": 0,
+        "key": 0,
+        "network": 0
+      },
+      "command": "python -m avmbd.run_closed_loop --codegen generated --plant plant --scenarios plant/plant_scenarios.json --output outputs/closed_loop",
+      "expected_exit_code": 1
+    }
+  ],
+  "counters": {
+    "sdk": 0,
+    "key": 0,
+    "network": 0
+  },
+  "official_generation_performed": false
+}

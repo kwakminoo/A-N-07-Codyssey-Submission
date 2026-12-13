@@ -1,0 +1,94 @@
+{
+  "executions": [
+    {
+      "name": "tests",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_bm25.py",
+        "tests/test_retrieval.py",
+        "-q"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "cli_first",
+      "command": [
+        "python",
+        "-m",
+        "avspec.bm25",
+        "--index",
+        "outputs/index",
+        "--queries",
+        "data/queries_dev.jsonl",
+        "--top-k",
+        "5",
+        "--output",
+        "outputs/search_bm25"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "cli_repeat",
+      "command": [
+        "python",
+        "-m",
+        "avspec.bm25",
+        "--index",
+        "outputs/index",
+        "--queries",
+        "data/queries_dev.jsonl",
+        "--top-k",
+        "5",
+        "--output",
+        ".local/final_master/bm25/repeat"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "compliance",
+      "command": [
+        "python",
+        "scripts/check_compliance.py"
+      ],
+      "returncode": 0
+    }
+  ],
+  "reproducibility": {
+    "retrieval_results.jsonl": {
+      "identical": true,
+      "sha256": "7922551ecea511be2cf4d3fd9e1d6e56e96b4fcec7b646b3fbf4590ee43dfe9a"
+    },
+    "retrieval_metrics.json": {
+      "identical": true,
+      "sha256": "d6c4c676fe1be511d70740559a20536718368dce8d4d0a5381d0e9a3a5271cb4"
+    }
+  },
+  "query_types": {
+    "korean": {
+      "queries": 10,
+      "tfidf_hits": 6,
+      "bm25_hits": 6
+    },
+    "english": {
+      "queries": 0,
+      "tfidf_hits": 0,
+      "bm25_hits": 0
+    },
+    "mixed": {
+      "queries": 20,
+      "tfidf_hits": 20,
+      "bm25_hits": 20
+    },
+    "other": {
+      "queries": 0,
+      "tfidf_hits": 0,
+      "bm25_hits": 0
+    }
+  },
+  "tfidf_hits": 26,
+  "bm25_hits": 26,
+  "recovered": [],
+  "lost": []
+}

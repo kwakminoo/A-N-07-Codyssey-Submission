@@ -1,0 +1,19 @@
+{
+  "pytest": {
+    "command": "python -m pytest -q --junitxml=outputs/phase2_final/pytest.xml",
+    "exit_code": 0,
+    "observed_stdout_summary": "104 passed in 11.92s",
+    "tests": 104,
+    "failures": 0,
+    "errors": 0,
+    "junit_sha256": "8c9a492771c81e1147a640c4bf87b4b89d2aace98745ada40c9bdd599b763feb"
+  },
+  "compliance": {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Deferred] Req4-12/bonus and human judgments; official Live/replay evidence is assessed separately\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  },
+  "requirements_3": "complete: functional official Live/replay checks; not a safety or full-mission certification",
+  "phase3_started": false
+}

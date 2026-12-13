@@ -1,0 +1,67 @@
+{
+  "code_changed": false,
+  "base_check_summary": {
+    "requirements": 48,
+    "linked": 47,
+    "uncovered": 1,
+    "unrefined": 4,
+    "conflicts": 3,
+    "interface_mismatches": 3
+  },
+  "challenge_check_summary": {
+    "requirements": 48,
+    "linked": 47,
+    "uncovered": 1,
+    "unrefined": 4,
+    "conflicts": 2,
+    "interface_mismatches": 3
+  },
+  "summary_deltas": {
+    "requirements": 0,
+    "linked": 0,
+    "uncovered": 0,
+    "unrefined": 0,
+    "conflicts": -1,
+    "interface_mismatches": 0
+  },
+  "commands": [
+    {
+      "command": [
+        "avspec.parse",
+        "--input",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge\\spec_inputs",
+        "--output",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge\\spec"
+      ],
+      "exit_code": 0,
+      "stdout": "[Pass] 파일 읽힘: 5개 읽음\n[Pass] ID 고유성: 중복 0개\n[Pass] 부모 연결: 존재하지 않는 부모 0개\n[Pass] type 값: 다섯 가지 이외의 값 0개\n[Pass] verify_method 값: 세 가지 이외의 값 0개\n[Pass] 메시지 필드: 단위나 범위 등 필드 오류 0개\n[Pass] 센서 주기: 프레임 주기 오류 0개\n[Pass] counts con=12 sys=16 srs=48 messages=10 sensors=4\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "avspec.index",
+        "--input",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge\\spec",
+        "--output",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge\\index"
+      ],
+      "exit_code": 0,
+      "stdout": "[Pass] chunks=91\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "avtrace.check",
+        "--spec",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge\\spec",
+        "--arch",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\arch",
+        "--output",
+        "<USERPROFILE>\\Desktop\\Cusor-Project\\[A-N-07] 코디세이\\outputs\\challenge"
+      ],
+      "exit_code": 0,
+      "stdout": "[Pass] decision_status=approved_rules requirements=48 linked=47 uncovered=1 unrefined=4 conflicts=2 interface_mismatches=3\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+scenario_set: eval
+evaluation_kind: evaluation
+spec: outputs/spec
+index: outputs/index
+arch: outputs/arch
+search: outputs/search_eval
+queries: eval_data/queries_eval.jsonl
+trace: outputs/trace_eval
+model: outputs/model
+codegen: generated
+tests: generated_tests
+test_results: outputs/tests/junit.xml
+scenarios: outputs/scenarios_eval
+closed_loop: outputs/closed_loop_eval
+plant_scenarios: eval_data/plant_eval/plant_scenarios.json
+answer_key: eval_data/answer_key.json

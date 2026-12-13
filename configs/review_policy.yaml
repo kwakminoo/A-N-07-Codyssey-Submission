@@ -1,0 +1,6 @@
+status: pending
+approved_by: null
+safety_decisions_approved: false
+message_review: all
+require_all_artifacts: false
+scope_note: AI recommendation for all message interfaces; official safety rules always apply, additional scope awaits human approval.

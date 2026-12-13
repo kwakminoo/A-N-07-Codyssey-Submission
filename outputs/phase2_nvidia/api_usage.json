@@ -1,0 +1,15 @@
+{
+  "scope": "unrelated_synthetic_only",
+  "actual_provider_calls": 1,
+  "successful_calls": 1,
+  "official_course_live_calls": 0,
+  "official_architecture_counts": null,
+  "official_structure_match": null,
+  "official_architecture_replay_hashes": null,
+  "prompt_tokens": 44,
+  "completion_tokens": 105,
+  "total_tokens": 149,
+  "source": "single boundary generation_log for synthetic probe",
+  "requirements_3_status": "PARTIAL",
+  "course_data_permission": "unconfirmed_user_denied_transmission"
+}

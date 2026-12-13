@@ -1,0 +1,20 @@
+[
+  {
+    "command": "python -m pytest -q --junitxml=outputs/phase3a/pytest.xml",
+    "exit_code": 0,
+    "stdout": "........................................................................ [ 48%]\n........................................................................ [ 97%]\n....                                                                     [100%]\n148 passed in 11.31s\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Pass] Phase3-A offline boundary and Phase2 preservation\n[Deferred] Unapproved semantic rules, human decisions/review and dependent Phase3 stages; later phases/bonus remain unimplemented\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/build_submission.py --output .local/phase3a_submission_final_20261213",
+    "exit_code": 0,
+    "stdout": "Prepared 48 authored files without Git history or provided material\nUNPUBLISHED: human review of rights, privacy and exact file list is still required\n",
+    "stderr": ""
+  }
+]

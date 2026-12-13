@@ -1,0 +1,13 @@
+{
+  "method": "tfidf_cosine",
+  "default_analyzer": "char_wb",
+  "char_ngram_range": [
+    2,
+    5
+  ],
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "tie_break": "chunk_id ascending"
+}

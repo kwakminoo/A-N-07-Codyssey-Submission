@@ -1,0 +1,42 @@
+{
+  "status": "pending_user_final_choices_and_direct_rationale",
+  "confirmed_adoptions": 0,
+  "recommendations_only": [
+    {
+      "candidate": "C1",
+      "recommended_requirement": "SRS-005",
+      "recommended_value": 3
+    },
+    {
+      "candidate": "C2",
+      "recommended_requirement": "SRS-008",
+      "recommended_value": 30
+    },
+    {
+      "candidate": "C3",
+      "recommended_requirement": "SRS-030",
+      "recommended_value": 6.8
+    }
+  ],
+  "report_parser_rejection": "human adoption table requires a numeric adopted value",
+  "official_three_command_pipeline_executed": false,
+  "official_error_log_generated": false,
+  "final_numeric_result": "not_run_pending_user_adoption",
+  "previous_classification_reference": {
+    "commit": "ce047f5",
+    "counts": {
+      "current": {
+        "검색 실패": 4,
+        "요구사항 누락": 1
+      },
+      "historical": {
+        "추론 오류": 44,
+        "형식 오류": 1
+      },
+      "review": {}
+    },
+    "numeric_check_status": "adoption_pending"
+  },
+  "phase3b_generation_allowed": false,
+  "llm_api_calls_this_phase": 0
+}

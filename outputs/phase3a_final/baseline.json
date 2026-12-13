@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "ce047f532ac386c81fc75b1586ae387c0e1afb9f",
+  "baseline_pytest": {
+    "passed": 168,
+    "seconds": 14.47,
+    "exit_code": 0,
+    "junit": "outputs/phase3a_final/baseline_pytest.xml"
+  },
+  "prior_artifact_sha256": {
+    "outputs/trace/architecture_review.json": "063f9bf1bd23de71bf72c66f339f81b62068f63c4942b77cc8e4fef0974210cb",
+    "outputs/trace/trace_matrix.csv": "d83367dcb562e7da3ebd102309ac7488039638271ffe9e5441bc5c3781b2f274",
+    "outputs/trace/trace_report.json": "da21313d7a69444e0fca6b6375cd3cbccf4354e8b842b122a6eb486cb3b78ffd",
+    "outputs/trace_candidates/architecture_review.json": "063f9bf1bd23de71bf72c66f339f81b62068f63c4942b77cc8e4fef0974210cb",
+    "outputs/trace_candidates/classification_report.json": "1dd8ffb7f38d44cc8fb996f88bcdcc1f17d64bf67d84ff5af67da5a3f67bcc45",
+    "outputs/trace_candidates/error_log.csv": "2684cabe0a49a07cd63b3366c8f35ac4cbd3e3d4ff041544509e0de4a73817ff",
+    "outputs/trace_candidates/trace_report.json": "abde3e52a87119bd3ddf8f3a0da23304ec32662b16f50853831dcf11386613d9"
+  },
+  "official_classification_existed": false
+}

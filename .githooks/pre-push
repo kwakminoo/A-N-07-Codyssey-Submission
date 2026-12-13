@@ -1,0 +1,4 @@
+#!/bin/sh
+echo 'Push blocked: this history contains photos/transcription and unapproved materials.' >&2
+echo 'Review PUBLICATION.md and prepare a history-free approved submission first.' >&2
+exit 1

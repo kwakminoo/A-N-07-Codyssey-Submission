@@ -1,0 +1,95 @@
+{
+  "official_gate": false,
+  "decision_status": "advisory",
+  "uncovered_requirement_sources": [
+    {
+      "id": "SRS-002",
+      "level": "srs",
+      "parent": "SYS-001",
+      "text": "연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다.",
+      "type": "function",
+      "phase": "ALL",
+      "verify_method": "test"
+    }
+  ],
+  "component_requirement_differences": [
+    {
+      "component_id": "LC-003",
+      "component_only_req_ids": [],
+      "functions_only_req_ids": [
+        "SRS-019"
+      ]
+    },
+    {
+      "component_id": "LC-005",
+      "component_only_req_ids": [],
+      "functions_only_req_ids": [
+        "SRS-025"
+      ]
+    }
+  ],
+  "link_message_inconsistencies": [
+    {
+      "from": "LC-008",
+      "to": "LC-002",
+      "message_id": "TELEMETRY",
+      "endpoint": "to",
+      "reason": "message_not_listed_on_component"
+    }
+  ],
+  "orphan_functions": [],
+  "multiply_assigned_functions": [],
+  "complexity": {
+    "functions": 19,
+    "components": 9,
+    "links": 31,
+    "unique_messages": 8,
+    "component_degrees": {
+      "LC-001": {
+        "incoming": 0,
+        "outgoing": 15
+      },
+      "LC-002": {
+        "incoming": 10,
+        "outgoing": 6
+      },
+      "LC-003": {
+        "incoming": 4,
+        "outgoing": 1
+      },
+      "LC-004": {
+        "incoming": 2,
+        "outgoing": 1
+      },
+      "LC-005": {
+        "incoming": 2,
+        "outgoing": 2
+      },
+      "LC-006": {
+        "incoming": 4,
+        "outgoing": 2
+      },
+      "LC-007": {
+        "incoming": 3,
+        "outgoing": 3
+      },
+      "LC-008": {
+        "incoming": 6,
+        "outgoing": 1
+      },
+      "LC-009": {
+        "incoming": 0,
+        "outgoing": 0
+      }
+    }
+  },
+  "interface_type_advisories": [
+    {
+      "message_id": "TELEMETRY",
+      "field": "batt_v",
+      "source": "SRS-048",
+      "detail": "type int != float",
+      "official_gate": false
+    }
+  ]
+}

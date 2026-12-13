@@ -1,0 +1,14 @@
+[
+  {
+    "command": "python -m pytest -q --junitxml=outputs/final_master/pytest_foundation.xml",
+    "exit_code": 0,
+    "stdout": "........................................................................ [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 67%]\n........................................................................ [ 89%]\n.................................                                        [100%]\n321 passed in 16.89s\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 0,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Pass] Phase3-A offline boundary and Phase2 preservation\n[Deferred] Human conflict/safety decisions, exact-hash reviews and dependent official generation/scenario/evaluation runs\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,16 @@
+provider: nvidia
+base_url: https://integrate.api.nvidia.com/v1
+model: nvidia/nemotron-3.5-super-vl-120b-a12b
+operator: Codex
+params:
+  temperature: 0
+  seed: 42
+  reasoning_effort: low
+  stream: false
+  max_tokens: 32768
+requirements: outputs/spec/requirements.jsonl
+retrieval:
+  top_k: 5
+external_permission: true
+policy_reference: docs/EXTERNAL_API_POLICY.md
+max_retries: 3

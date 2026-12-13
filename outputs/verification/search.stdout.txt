@@ -1,0 +1,1 @@
+[Pass] queries=30 hits=26 Recall@5=0.8666666666666667

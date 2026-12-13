@@ -1,0 +1,6 @@
+[Pass] provided SHA-256 and file sets
+[Pass] Python and exact dependency pins
+[Pass] permanent guidance and offline source boundary
+[Pass] official Phase 1 artifacts and Recall@5
+[Deferred] Req3-12/bonus runtime gates, human judgments and publication approval
+[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent

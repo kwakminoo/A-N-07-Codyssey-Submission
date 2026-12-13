@@ -1,0 +1,31 @@
+{
+  "scope": "unrelated_synthetic",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "sdk": "3.68.0",
+  "settings_requested": {
+    "temperature": 0,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "stream": false,
+    "max_tokens": 2048
+  },
+  "json_schema_requested": true,
+  "strict_requested": true,
+  "course_data_transmitted": false,
+  "billing_settings_changed": false,
+  "official_arch_live_runs": 0,
+  "model_access": "call_succeeded",
+  "schema_valid": true,
+  "status": "passed",
+  "total_matches": true,
+  "settings_accepted_by_api": true,
+  "validated_response_sha256": "ccfb66ee875c9faf735564355dda2977b3de036a3ec5e34e21e2f81f4bd4e2cb",
+  "model_version": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 105,
+    "total_tokens": 149
+  },
+  "call_id": "CALL-b13b73fb06b94ab89ba743af8bf113af"
+}
