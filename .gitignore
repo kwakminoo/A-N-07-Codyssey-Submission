@@ -16,3 +16,6 @@ public_submission/
 .local/
 .pytest_cache/
 *.egg-info/
+
+!outputs/public_submission/
+!outputs/public_submission/**

@@ -1,0 +1,24 @@
+{
+  "pytest": {
+    "command": "python -m pytest -q --junitxml=outputs/public_submission/pytest.xml",
+    "exit_code": 0,
+    "stdout_excerpt": "332 passed in 26.87s",
+    "counts": {
+      "tests": 332,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "compliance": {
+    "command": "python scripts/check_compliance.py",
+    "exit_code": 1,
+    "stdout": "[Pass] provided SHA-256 and file sets\n[Pass] Python and exact dependency pins\n[Pass] permanent guidance and offline source boundary\n[Pass] official Phase 1 artifacts and Recall@5\n[Pass] single NVIDIA generation boundary and model\n[Pass] official Live comparison, citations and zero-call Replay\n[Fail] Phase3-A offline boundary and Phase2 preservation: Phase2 preserved artifact changed: outputs/phase2_final/pytest.xml\n[Deferred] Human conflict/safety decisions, exact-hash reviews and dependent official generation/scenario/evaluation runs\n[Limit] Static scans are supplemented by pytest; they do not prove arbitrary code or secrets absent\n",
+    "stderr": "",
+    "expected_public_export_difference": "Only the old historical Phase2 pytest.xml machine identifier was redacted. Baseline and rules were not relaxed; original private artifact remains intact."
+  },
+  "replay_evidence": "outputs/public_submission/replay_check.json",
+  "publication_approved_by_user": true,
+  "missing_formal_artifacts": 18,
+  "initial_launcher_correction": "Two verification launcher commands used a relative Python path one level too high and failed before starting Python. Corrected to the actual Python 3.11 environment, then both real checks executed as recorded."
+}
